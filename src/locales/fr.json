@@ -467,12 +467,13 @@
       "yield_growth": "Entre {{from}} et {{to}}, la plus forte croissance annuelle composée du rendement du maïs parmi les pays récoltant au moins 100 000 ha a été observée en/au {{list}}. Le rendement mondial est passé de {{w0}} à {{w1}} kg/ha.",
       "land_change": "Les terres agricoles mondiales ont {{direction}} de {{v0}} ha en {{from}} à {{v1}} ha en {{to}} ({{pct}}). Les plus fortes hausses absolues : {{up}} ; les plus fortes baisses : {{down}}.",
       "pou_regions": "Entre {{from}} et {{to}}, la prévalence mondiale de la sous-alimentation est passée de {{w0}} à {{w1}}. Par région : {{list}}.",
-      "dependency": "En {{period}}, les taux de dépendance aux importations de céréales les plus élevés sont observés en/au {{list}} (moyennes sur trois ans).",
+      "dependency": "En {{period}}, parmi les pays d'au moins un million d'habitants, les taux de dépendance aux importations de céréales les plus élevés sont observés en/au {{list}} (moyennes sur trois ans).",
       "emissions": "Les émissions mondiales des systèmes agroalimentaires ont {{direction}} de {{v0}} en {{from}} à {{v1}} en {{to}} ({{pct}}). Les émissions à l'exploitation représentent {{share}} du total de {{to}}.",
       "profile": "Ouverture du profil : {{name}}.",
       "profile_none": "Sélectionnez d'abord un pays sur la carte, puis reposez la question.",
       "quality": "Pour {{indicator}} en {{period}}, {{official}} des valeurs nationales sont officielles, {{external}} proviennent d'organisations externes, {{estimated}} sont estimées et {{imputed}} sont imputées ({{n}} pays).",
-      "no_data": "Les données nécessaires pour répondre à cette question ne sont pas disponibles."
+      "no_data": "Les données nécessaires pour répondre à cette question ne sont pas disponibles.",
+      "top_shares_stock": "En {{period}} : {{list}}. Ensemble, ces cinq pays détiennent {{total}} du cheptel mondial ({{item}} ; effectifs, et non production)."
     }
   },
   "stories": {
@@ -489,8 +490,8 @@
       "question": "Dans quelle mesure la production de maïs a-t-elle augmenté depuis 1961, et où est-il cultivé ?",
       "s1": "En {{y0}}, le monde a produit {{p0}} de maïs. Le premier producteur, {{c0}}, représentait {{s0}} du total.",
       "s2": "En {{y1}}, la production mondiale atteignait {{p1}}, soit {{ratio}} fois le niveau de {{y0}}. Les trois premiers producteurs étaient {{top}}.",
-      "s3": "L'essentiel de cette croissance provient de la hausse des rendements : la moyenne mondiale est passée de {{w0}} kg/ha à {{w1}} kg/ha, tandis que la superficie récoltée passait de {{a0}} à {{a1}} ha.",
-      "s4": "La production reste concentrée : les cinq premiers producteurs représentent {{conc}} du maïs mondial en {{y1}}.",
+      "s3": "Le rendement moyen mondial est passé de {{w0}} kg/ha à {{w1}} kg/ha ({{yr}} fois plus), et la superficie récoltée de {{a0}} à {{a1}} ha ({{ar}} fois plus).",
+      "s4": "En {{y1}}, les cinq premiers producteurs représentaient {{conc}} de la production mondiale de maïs.",
       "note": "Les totaux mondiaux sont des agrégats FAOSTAT. Les rendements sont les rendements officiels FAOSTAT (production ÷ superficie récoltée), et non des moyennes de rendements nationaux."
     },
     "coffee_cocoa": {
@@ -498,7 +499,7 @@
       "question": "Quels pays fournissent le café et le cacao du monde, et cela a-t-il changé depuis 1961 ?",
       "s1": "En {{y1}}, {{c1}} a produit {{s1}} du café vert mondial, suivi de {{c2}} ({{s2}}).",
       "s2": "En {{y0}}, {{c0}} représentait {{s0}} de la production mondiale de café. La carte montre l'évolution de la géographie de la production.",
-      "s3": "Le cacao est encore plus concentré : en {{y1}}, {{k1}} a produit {{t1}} des fèves de cacao mondiales.",
+      "s3": "En {{y1}}, {{k1}} a produit {{t1}} des fèves de cacao mondiales.",
       "s4": "En {{y0}}, le premier producteur était {{k0}} ({{t0}}). Les cinq premiers producteurs représentent aujourd'hui {{conc}} du total.",
       "note": "Les parts sont calculées comme la production du pays ÷ la production mondiale FAOSTAT de la même année."
     },
@@ -515,10 +516,11 @@
       "title": "Terres agricoles et forêts",
       "question": "Comment les forêts et les terres agricoles ont-elles évolué ?",
       "s1": "En {{y0}}, les forêts couvraient {{f0}} ha dans le monde.",
-      "s2": "En {{y1}}, les terres forestières couvraient {{f1}} ha, soit une variation de {{fpct}}. Les plus fortes variations : {{fdown}} (baisse) et {{fup}} (hausse).",
+      "s2": "En {{y1}}, les terres forestières couvraient {{f1}} ha, soit une variation de {{fpct}}. Parmi les cinq grandes régions, la plus forte baisse est observée en/au {{fdown}} et la plus forte hausse en/au {{fup}}.",
       "s3": "Les terres agricoles mondiales couvraient {{a1}} ha en {{ay}}, soit {{ashare}} de la superficie des terres. Les terres agricoles regroupent les terres cultivées et les prairies et pâturages permanents ; ces catégories ne sont jamais additionnées.",
       "note": "Les données forestières proviennent de l'Évaluation des ressources forestières de la FAO et sont disponibles à partir de 1990. Les catégories de terres se recoupent et ne sont jamais additionnées."
-    }
+    },
+    "none": "aucune"
   },
   "almanac": {
     "title": "Almanach",

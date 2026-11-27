@@ -467,12 +467,13 @@
       "yield_growth": "Between {{from}} and {{to}}, the largest compound annual growth in maize yields among countries harvesting at least 100,000 ha was in {{list}}. The world yield went from {{w0}} to {{w1}} kg/ha.",
       "land_change": "World agricultural land {{direction}} from {{v0}} ha in {{from}} to {{v1}} ha in {{to}} ({{pct}}). The largest absolute increases were in {{up}}; the largest decreases were in {{down}}.",
       "pou_regions": "Between {{from}} and {{to}}, the world prevalence of undernourishment went from {{w0}} to {{w1}}. By region: {{list}}.",
-      "dependency": "In {{period}}, the highest cereal import dependency ratios were in {{list}} (three-year averages).",
+      "dependency": "In {{period}}, among countries with at least one million inhabitants, the highest cereal import dependency ratios were in {{list}} (three-year averages).",
       "emissions": "World agrifood systems emissions {{direction}} from {{v0}} in {{from}} to {{v1}} in {{to}} ({{pct}}). Farm-gate emissions accounted for {{share}} of the {{to}} total.",
       "profile": "Opening the profile of {{name}}.",
       "profile_none": "Select a country on the map first, then ask again.",
       "quality": "For {{indicator}} in {{period}}, {{official}} of country values are official, {{external}} come from external organisations, {{estimated}} are estimated and {{imputed}} are imputed ({{n}} countries).",
-      "no_data": "The data needed to answer this question are not available."
+      "no_data": "The data needed to answer this question are not available.",
+      "top_shares_stock": "In {{period}}, {{list}}. Together, these five countries hold {{total}} of the world's {{item}} (animal stocks, not production)."
     }
   },
   "stories": {
@@ -489,8 +490,8 @@
       "question": "How much has maize production grown since 1961, and where is it grown?",
       "s1": "In {{y0}}, the world produced {{p0}} of maize. The largest producer, {{c0}}, accounted for {{s0}} of the total.",
       "s2": "By {{y1}}, world production reached {{p1}}, {{ratio}} times the {{y0}} level. The three largest producers were {{top}}.",
-      "s3": "Most of this growth came from higher yields: the world average went from {{w0}} kg/ha to {{w1}} kg/ha, while the area harvested went from {{a0}} to {{a1}} ha.",
-      "s4": "Production remains concentrated: the five largest producers account for {{conc}} of world maize in {{y1}}.",
+      "s3": "The world average yield went from {{w0}} kg/ha to {{w1}} kg/ha ({{yr}} times), and the area harvested from {{a0}} to {{a1}} ha ({{ar}} times).",
+      "s4": "In {{y1}}, the five largest producers accounted for {{conc}} of world maize production.",
       "note": "World totals are FAOSTAT aggregates. Yields are official FAOSTAT yields (production ÷ area harvested), not averages of country yields."
     },
     "coffee_cocoa": {
@@ -498,7 +499,7 @@
       "question": "Which countries supply the world's coffee and cocoa, and has this changed since 1961?",
       "s1": "In {{y1}}, {{c1}} produced {{s1}} of the world's green coffee, followed by {{c2}} ({{s2}}).",
       "s2": "In {{y0}}, {{c0}} accounted for {{s0}} of world coffee production. The map shows how the geography has changed.",
-      "s3": "Cocoa is even more concentrated: in {{y1}}, {{k1}} produced {{t1}} of the world's cocoa beans.",
+      "s3": "In {{y1}}, {{k1}} produced {{t1}} of the world's cocoa beans.",
       "s4": "In {{y0}}, the largest producer was {{k0}} ({{t0}}). The five largest producers together account for {{conc}} today.",
       "note": "Shares are computed as country production ÷ FAOSTAT world production in the same year."
     },
@@ -515,10 +516,11 @@
       "title": "Agricultural land and forests",
       "question": "How have forest and agricultural land changed?",
       "s1": "In {{y0}}, forests covered {{f0}} ha worldwide.",
-      "s2": "By {{y1}}, forest land was {{f1}} ha, a change of {{fpct}}. Forest area changed most in {{fdown}} (decrease) and {{fup}} (increase).",
+      "s2": "By {{y1}}, forest land was {{f1}} ha, a change of {{fpct}}. Among the five world regions, the largest decrease was in {{fdown}} and the largest increase in {{fup}}.",
       "s3": "World agricultural land was {{a1}} ha in {{ay}}, {{ashare}} of land area. Agricultural land is cropland plus permanent meadows and pastures; the categories are never added together.",
       "note": "Forest data come from the FAO Forest Resources Assessment and are available from 1990. Land categories overlap and are never summed."
-    }
+    },
+    "none": "none"
   },
   "almanac": {
     "title": "Almanac",

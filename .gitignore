@@ -36,3 +36,4 @@ secrets/
 # Generated statistical assets (rebuilt by `npm run data:prepare` or downloaded from a data release; see ADR-012)
 public/data/
 data/manifests/manifest.previous.json
+dist-pages/

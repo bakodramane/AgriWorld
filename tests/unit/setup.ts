@@ -1,1 +1,1 @@
-import '@testing-library/react';
+// Shared test setup (jsdom environment).

@@ -3,7 +3,7 @@
 import { loadSeries } from '../services/data';
 import type { AppState } from '../stores/appStore';
 import type { SeriesData } from '../types/catalog';
-import { formatCompact, formatPercent, formatSigned } from '../utils/format';
+import { formatCompact, formatPercent, formatSignedPercent } from '../utils/format';
 import { areaName } from '../utils/labels';
 import { isRankable, percentChange } from '../utils/stats';
 import type { AdviserCtx } from './advisers';
@@ -33,6 +33,7 @@ const name = (ctx: AdviserCtx, a: number) => areaName(ctx.catalog, a, ctx.lang);
 const pct = (ctx: AdviserCtx, x: number | null) => (x === null ? '—' : formatPercent(x, ctx.locale));
 const tonnes = (ctx: AdviserCtx, x: number | null) => (x === null ? '—' : `${formatCompact(x, ctx.locale)} t`);
 const last = (s: SeriesData) => s.periods[s.periods.length - 1];
+const ratio = (a: number | null, b: number | null, ctx: AdviserCtx) => (a && b ? new Intl.NumberFormat(ctx.locale, { maximumFractionDigits: 2 }).format(a / b) : '—');
 const listOf = (ctx: AdviserCtx, rows: { area: number; value: number }[], f: (x: number) => string) =>
   rows.map((r) => `${name(ctx, r.area)} (${f(r.value)})`).join(', ');
 
@@ -53,10 +54,11 @@ export const STORIES: Story[] = [
       const p0 = v(p, 5000, y0), p1 = v(p, 5000, y1);
       return {
         y0, y1, p0: tonnes(ctx, p0), p1: tonnes(ctx, p1), c0: top0 ? name(ctx, top0.area) : '—', s0: pct(ctx, top0?.value ?? null),
-        ratio: p0 && p1 ? formatCompact(p1 / p0, ctx.locale) : '—',
+        ratio: ratio(p1, p0, ctx),
         top: listOf(ctx, top1.slice(0, 3), (x) => formatPercent(x, ctx.locale)),
         w0: formatCompact(v(y, 5000, y0) ?? 0, ctx.locale), w1: formatCompact(v(y, 5000, y1) ?? 0, ctx.locale),
         a0: formatCompact(v(a, 5000, y0) ?? 0, ctx.locale), a1: formatCompact(v(a, 5000, y1) ?? 0, ctx.locale),
+        yr: ratio(v(y, 5000, y1), v(y, 5000, y0), ctx), ar: ratio(v(a, 5000, y1), v(a, 5000, y0), ctx),
         conc: pct(ctx, top1.reduce((s, r) => s + r.value, 0)),
       };
     },
@@ -116,11 +118,13 @@ export const STORIES: Story[] = [
       const f0 = v(f, 5000, y0), f1 = v(f, 5000, y1);
       const regions = [5100, 5200, 5300, 5400, 5500].map((r) => ({ r, d: (v(f, r, y1) ?? NaN) - (v(f, r, y0) ?? NaN) })).filter((x) => Number.isFinite(x.d));
       regions.sort((p, q) => p.d - q.d);
+      const down = regions.find((x) => x.d < 0);
+      const up = [...regions].reverse().find((x) => x.d > 0);
       const ay = last(a);
       return {
         y0, y1, f0: formatCompact((f0 ?? 0) * 1000, ctx.locale), f1: formatCompact((f1 ?? 0) * 1000, ctx.locale),
-        fpct: `${formatSigned(percentChange(f0, f1) ?? 0, ctx.locale)} %`,
-        fdown: regions[0] ? name(ctx, regions[0].r) : '—', fup: regions.at(-1) ? name(ctx, (regions.at(-1) as { r: number }).r) : '—',
+        fpct: formatSignedPercent(percentChange(f0, f1) ?? 0, ctx.locale),
+        fdown: down ? name(ctx, down.r) : ctx.t('stories.none'), fup: up ? name(ctx, up.r) : ctx.t('stories.none'),
         a1: formatCompact((v(a, 5000, ay) ?? 0) * 1000, ctx.locale), ay, ashare: pct(ctx, v(as, 5000, ay)),
       };
     },

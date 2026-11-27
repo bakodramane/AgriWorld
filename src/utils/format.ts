@@ -54,7 +54,7 @@ export function formatFull(v: number, locale: string, maxFractionDigits = 2): st
 }
 
 export function formatPercent(v: number, locale: string, digits = 1): string {
-  return `${nf(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v)} %`.replace(/^(.*) %$/, locale.startsWith('fr') ? '$1 %' : '$1%');
+  return `${nf(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v)}${locale.startsWith('fr') ? '\u00a0%' : '%'}`;
 }
 
 export function formatSigned(v: number, locale: string, digits = 1): string {
@@ -70,4 +70,9 @@ export function formatDate(iso: string | null | undefined, locale: string): stri
   if (!iso) return '—';
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? iso : new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric' }).format(d);
+}
+
+/** Signed percentage with locale-appropriate spacing: '+4.7%' (en), '+4,7 %' (fr). */
+export function formatSignedPercent(v: number, locale: string, digits = 1): string {
+  return `${formatSigned(v, locale, digits)}${locale.startsWith('fr') ? ' %' : '%'}`;
 }
