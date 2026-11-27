@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { barOption, Chart } from '../charts/Chart';
 import type { MapModel } from '../hooks/useMapModel';
 import { useApp } from '../stores/appStore';
 import type { Catalog } from '../types/catalog';
@@ -17,9 +16,7 @@ export function Overview({ model, onAlmanac }: { model: MapModel; onAlmanac: () 
   const ranked = useMemo(() => rankObservations([...model.observations.values()], catalog.areas), [model.observations, catalog.areas]);
   const top = ranked.slice(0, 10);
   const share = model.lens.aggregation === 'sum' && model.world?.value ? topShare(ranked, model.world.value, 5) : null;
-  const option = useMemo(() => barOption(top.map((r) => areaName(catalog, r.area, lang)), top.map((r) => r.value as number), (v) => formatCompact(scaled(v, unit), locale)),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [top, lang, unit, app.theme]);
+  const max = Math.max(...top.map((r) => r.value as number), 0);
   return (
     <div className="overview" data-testid="overview">
       <Section title={lensTitle(t, model.lens, catalog, app.item)}>
@@ -32,7 +29,15 @@ export function Overview({ model, onAlmanac }: { model: MapModel; onAlmanac: () 
       </Section>
       {top.length > 0 && model.view === 'value' && (
         <Section title={`${t('panel.top_countries')} · ${model.periodKey}`}>
-          <Chart option={option} height={Math.max(140, top.length * 24)} label={`${t('panel.top_countries')} ${lensTitle(t, model.lens, catalog, app.item)} ${model.periodKey}`} />
+          <ol className="hbars" aria-label={`${t('panel.top_countries')} ${lensTitle(t, model.lens, catalog, app.item)} ${model.periodKey}`}>
+            {top.map((r) => (
+              <li key={r.area}>
+                <button className="hbar-label link" onClick={() => app.select(r.area)}>{areaName(catalog, r.area, lang)}</button>
+                <span className="hbar-track" aria-hidden="true"><span className="hbar" style={{ width: `${max > 0 ? Math.max(1, ((r.value as number) / max) * 100) : 0}%` }} /></span>
+                <span className="hbar-value">{formatCompact(scaled(r.value as number, unit), locale)}</span>
+              </li>
+            ))}
+          </ol>
           <button className="link" onClick={() => useApp.setState({ panel: 'rankings' })}><Icon name="ranking" size={14} /> {t('nav.rankings')} ({ranked.length})</button>
         </Section>
       )}

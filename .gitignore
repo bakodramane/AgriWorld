@@ -37,3 +37,4 @@ secrets/
 public/data/
 data/manifests/manifest.previous.json
 dist-pages/
+sbom.cdx.json

@@ -6,9 +6,8 @@ import { download, observationsCsv, slug, toCsv, headerRows } from '../utils/exp
 import { formatSigned } from '../utils/format';
 import { areaName, lensTitle } from '../utils/labels';
 import { cagr, competitionRanks, isRankable, rankObservations } from '../utils/stats';
-import { exportLabels } from './CountryProfile';
 import { Icon } from './Icon';
-import { FlagBadge, Section, toast, useFmt } from './ui';
+import { exportLabels, FlagBadge, Section, toast, useFmt } from './ui';
 
 export function Rankings({ model }: { model: MapModel }) {
   const { t, lang, locale, value } = useFmt();

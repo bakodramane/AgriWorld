@@ -6,9 +6,8 @@ import { composeMapPng, download, downloadDataUrl, observationsCsv, slug, source
 import { formatCompact, scaled } from '../utils/format';
 import { areaName, lensTitle } from '../utils/labels';
 import { PALETTE } from '../utils/palette';
-import { exportLabels } from './CountryProfile';
 import { Icon } from './Icon';
-import { Modal, toast, useFmt } from './ui';
+import { exportLabels, Modal, toast, useFmt } from './ui';
 
 export function ShareDialog({ model, onClose }: { model: MapModel; onClose: () => void }) {
   const { t, locale, unitText } = useFmt();

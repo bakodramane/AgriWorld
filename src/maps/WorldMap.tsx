@@ -122,7 +122,7 @@ export function WorldMap({ model }: { model: MapModel }) {
     });
     map.touchZoomRotate.disableRotation();
     // Keep the visual centre of the map clear of the docked panels on wide screens.
-    const pad = () => (window.innerWidth > 1060 ? { left: 300, right: 410, top: 10, bottom: 90 } : { left: 0, right: 0, top: 120, bottom: 120 });
+    const pad = () => (window.innerWidth > 1060 ? { left: 300, right: 410, top: 10, bottom: 210 } : { left: 0, right: 0, top: 120, bottom: 120 });
     map.setPadding(pad());
     map.fitBounds([[-168, -50], [178, 74]], { padding: 10, duration: 0 });
     window.addEventListener('resize', () => map.setPadding(pad()));

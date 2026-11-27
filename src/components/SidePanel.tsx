@@ -1,14 +1,17 @@
+import { lazy, Suspense } from 'react';
 import type { MapModel } from '../hooks/useMapModel';
 import { useApp, type PanelId } from '../stores/appStore';
 import { areaName } from '../utils/labels';
 import type { Catalog } from '../types/catalog';
-import { Compare } from './Compare';
-import { CountryProfile } from './CountryProfile';
 import { Advisers, Stories } from './Guides';
 import { Icon } from './Icon';
 import { Overview } from './Overview';
 import { Rankings } from './Rankings';
 import { useFmt } from './ui';
+
+// Chart-heavy panels are loaded on demand so ECharts is not part of the initial download.
+const CountryProfile = lazy(() => import('./CountryProfile').then((m) => ({ default: m.CountryProfile })));
+const Compare = lazy(() => import('./Compare').then((m) => ({ default: m.Compare })));
 
 const TABS: { id: Exclude<PanelId, null>; icon: string; key: string }[] = [
   { id: 'overview', icon: 'globe', key: 'nav.overview' },
@@ -43,8 +46,10 @@ export function SidePanel({ model, onAlmanac }: { model: MapModel; onAlmanac: ()
       </div>
       <div className="side-body" id="panel-body" role="tabpanel">
         {current === 'overview' && <Overview model={model} onAlmanac={onAlmanac} />}
-        {current === 'profile' && (selected !== null ? <CountryProfile code={selected} model={model} /> : <p className="muted">{t('panel.select_country')}</p>)}
-        {current === 'compare' && <Compare model={model} />}
+        <Suspense fallback={<p className="muted">{t('panel.loading')}</p>}>
+          {current === 'profile' && (selected !== null ? <CountryProfile code={selected} model={model} /> : <p className="muted">{t('panel.select_country')}</p>)}
+          {current === 'compare' && <Compare model={model} />}
+        </Suspense>
         {current === 'rankings' && <Rankings model={model} />}
         {current === 'advisers' && <Advisers />}
         {current === 'stories' && <Stories />}

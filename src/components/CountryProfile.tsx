@@ -9,7 +9,7 @@ import { download, downloadDataUrl, headerRows, slug, toCsv } from '../utils/exp
 import { formatCompact, scaled } from '../utils/format';
 import { areaName, lensTitle } from '../utils/labels';
 import { Icon } from './Icon';
-import { FlagBadge, Section, toast, useFmt } from './ui';
+import { exportLabels, FlagBadge, Section, toast, useFmt } from './ui';
 
 function latest(s: ProfileSeries | undefined): { i: number; v: number | null; c?: string; f: string; p: string } | null {
   if (!s) return null;
@@ -221,11 +221,4 @@ function alignTo(periods: string[], s: ProfileSeries): (number | null)[] {
 function alignFlags(periods: string[], s: ProfileSeries): string {
   const map = new Map(s.p.map((p, i) => [p, s.f[i]]));
   return periods.map((p) => map.get(p) ?? '-').join('');
-}
-
-export function exportLabels(t: (k: string) => string) {
-  return {
-    indicator: t('export.indicator'), unit: t('export.unit'), period: t('export.period'), source: t('export.source'),
-    retrieved: t('export.retrieved'), flagsNote: t('export.flags_note'), disclaimer: t('export.disclaimer'),
-  };
 }

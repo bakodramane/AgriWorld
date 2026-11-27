@@ -41,10 +41,12 @@ export function Legend({ model }: { model: MapModel }) {
         <li><span className="swatch swatch-hatch" />{t('map.disputed_legend')}</li>
       </ul>
       {model.mixed.mixed && <p className="legend-warn" role="note">{t('legend.latest_note', { from: model.mixed.periods[0], to: model.mixed.periods[model.mixed.periods.length - 1] })}</p>}
-      {model.meta?.derived && <p className="legend-note">{t('words.derived')}: {model.meta.formula}</p>}
-      {note && <p className="legend-note">{t(`almanac.${note}`)}</p>}
-      {app.atlasTexture && !app.lowBandwidth && <p className="legend-note">{t('map.texture_note')}</p>}
-      <p className="legend-src">FAOSTAT {model.meta?.domain} · {t('panel.countries_with_data', { n: model.countriesWithData })}</p>
+      <details className="legend-details">
+        <summary>{t('panel.source')}: FAOSTAT {model.meta?.domain} · {t('panel.countries_with_data', { n: model.countriesWithData })}</summary>
+        {model.meta?.derived && <p className="legend-note">{t('words.derived')}: {model.meta.formula}</p>}
+        {note && <p className="legend-note">{t(`almanac.${note}`)}</p>}
+        {app.atlasTexture && !app.lowBandwidth && <p className="legend-note">{t('map.texture_note')}</p>}
+      </details>
     </section>
   );
 }

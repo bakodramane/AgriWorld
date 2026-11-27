@@ -1,0 +1,6 @@
+indicator_code,indicator_label,dimension_code,area_code,area_name,admin_level,parent_code,period,value,unit,status,cv,n_units,publication,source,note
+holdings,Number of agricultural holdings,,BF,Burkina Faso (sample),0,,2020/21,1000,No,official,,1000,public,Illustrative test fixture,Synthetic values for tests only
+holdings,Number of agricultural holdings,,BF01,Region A (sample),1,BF,2020/21,2,No,official,,2,public,Illustrative test fixture,
+holdings,Number of agricultural holdings,,BF02,Region B (sample),1,BF,2020/21,998,No,official,,998,public,Illustrative test fixture,
+maize_yield,Maize yield,,BF01,Region A (sample),1,BF,2021,1100,kg/ha,estimated,42.5,150,public,Illustrative test fixture,
+maize_yield,Maize yield,,BF02,Region B (sample),1,BF,2021,1350,kg/ha,estimated,12.0,400,restricted,Illustrative test fixture,Not yet approved

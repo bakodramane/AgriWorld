@@ -1,0 +1,68 @@
+name: Monthly data refresh
+
+# 1. Discover updates  2. Download changed files only (ETag/Last-Modified)  3-4. Validate and rebuild
+# 5-6. Compare with the previous manifest and report changes  7-8. Run statistical and application tests
+# 9. Publish a candidate data release  10. Open a pull request for human review before anything is deployed.
+on:
+  schedule:
+    - cron: '17 3 5 * *'   # 03:17 UTC on the 5th of each month
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: '3.13', cache: pip }
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: { node-version: 22, cache: npm }
+      - run: python -m pip install -r requirements.txt
+      - run: npm ci
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            data/raw
+            data/cache/labels_fr
+          key: faostat-${{ github.run_id }}
+          restore-keys: faostat-
+      - name: Keep the previous manifest for comparison
+        run: cp data/manifests/manifest.json data/manifests/manifest.previous.json
+      - run: npm run data:discover
+      - run: npm run data:download
+      - run: npm run data:prepare
+      - name: Validate (fails the run, and nothing is published, on any failed check)
+        run: npm run data:validate
+      - run: npm run test:py
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env: { CI: '1' }
+      - name: Package the candidate data release
+        id: pkg
+        run: |
+          TAG="data-$(date -u +%Y.%m.%d)"
+          tar -czf agriworld-data.tar.gz -C public data
+          SHA=$(sha256sum agriworld-data.tar.gz | cut -d' ' -f1)
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "{\"tag\": \"$TAG\", \"url\": \"https://github.com/${{ github.repository }}/releases/download/$TAG/agriworld-data.tar.gz\", \"sha256\": \"$SHA\"}" > data/release.json
+      - name: Create a pre-release (candidate, not deployed)
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        run: |
+          gh release create "${{ steps.pkg.outputs.tag }}" agriworld-data.tar.gz data/manifests/manifest.json data/manifests/validation.json \
+            --prerelease --title "Data release ${{ steps.pkg.outputs.tag }}" --notes-file docs/DATA_VALIDATION_REPORT.md
+      - name: Open a pull request for review
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        run: |
+          BRANCH="data/${{ steps.pkg.outputs.tag }}"
+          git config user.name "agriworld-data-bot"
+          git config user.email "agriworld-data-bot@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add data/manifests/manifest.json data/manifests/validation.json docs/DATA_VALIDATION_REPORT.md data/release.json
+          git commit -m "data: candidate release ${{ steps.pkg.outputs.tag }}"
+          git push origin "$BRANCH"
+          gh pr create --title "Data release ${{ steps.pkg.outputs.tag }}" --body "Automated FAOSTAT refresh. Review docs/DATA_VALIDATION_REPORT.md (schema and coverage changes are listed) before merging; merging deploys this release."

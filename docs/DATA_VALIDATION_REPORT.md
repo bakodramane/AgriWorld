@@ -1,6 +1,6 @@
 # Data Validation Report
 
-_Generated automatically by `npm run data:validate` on 2026-11-27T22:50:14+00:00. Do not edit by hand._
+_Generated automatically by `npm run data:validate` on 2026-11-27T23:35:05+00:00. Do not edit by hand._
 
 - Observations validated: **1,730,311** in **180** series
 - Results: **18 pass**, **1 warnings**, **0 failures**

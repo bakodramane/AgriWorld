@@ -9,9 +9,8 @@ import { download, downloadDataUrl, headerRows, slug, toCsv } from '../utils/exp
 import { formatCompact, formatFull, scaled } from '../utils/format';
 import { areaName, lensTitle } from '../utils/labels';
 import { indexToBase } from '../utils/stats';
-import { exportLabels } from './CountryProfile';
 import { Icon } from './Icon';
-import { FlagBadge, Section, toast, useFmt } from './ui';
+import { exportLabels, FlagBadge, Section, toast, useFmt } from './ui';
 
 type Norm = 'absolute' | 'per_capita' | 'indexed';
 

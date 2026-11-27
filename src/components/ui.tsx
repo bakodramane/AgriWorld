@@ -99,3 +99,10 @@ export function Section({ title, children, actions }: { title: string; children:
     </section>
   );
 }
+
+export function exportLabels(t: (k: string) => string) {
+  return {
+    indicator: t('export.indicator'), unit: t('export.unit'), period: t('export.period'), source: t('export.source'),
+    retrieved: t('export.retrieved'), flagsNote: t('export.flags_note'), disclaimer: t('export.disclaimer'),
+  };
+}

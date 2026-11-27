@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bakodramane/AgriWorld/config/sources/national_adapter.schema.json",
+  "title": "AgriWorld national aggregate statistics (one row per published cell)",
+  "description": "Approved aggregate statistics from agricultural censuses, surveys or registers. Microdata must never be supplied.",
+  "type": "object",
+  "required": ["indicator_code", "area_code", "admin_level", "period", "unit", "status", "publication"],
+  "properties": {
+    "indicator_code": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,64}$", "description": "Stable indicator identifier (never a label)" },
+    "indicator_label": { "type": "string" },
+    "dimension_code": { "type": ["string", "null"], "description": "Optional breakdown, e.g. holding size class, sex of holder" },
+    "area_code": { "type": "string", "description": "Official administrative code (e.g. P-code)" },
+    "area_name": { "type": "string" },
+    "admin_level": { "type": "integer", "minimum": 0, "maximum": 4, "description": "0 = national, 1 = region, 2 = district …" },
+    "parent_code": { "type": ["string", "null"] },
+    "period": { "type": "string", "description": "e.g. 2020, 2019-2020, 2020/21" },
+    "value": { "type": ["number", "null"], "description": "Null when missing or suppressed — never zero" },
+    "unit": { "type": "string" },
+    "status": { "enum": ["official", "estimated", "provisional", "missing", "not_applicable", "suppressed"] },
+    "cv": { "type": ["number", "null"], "minimum": 0, "description": "Coefficient of variation (%) for survey estimates" },
+    "ci_lower": { "type": ["number", "null"] },
+    "ci_upper": { "type": ["number", "null"] },
+    "n_units": { "type": ["integer", "null"], "minimum": 0, "description": "Number of contributing units (holdings) — used for disclosure control, not published" },
+    "publication": { "enum": ["public", "restricted"], "description": "Only 'public' rows are ever published" },
+    "source": { "type": "string" },
+    "note": { "type": ["string", "null"] }
+  }
+}

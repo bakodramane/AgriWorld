@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T22:50:14+00:00",
+  "generated_at": "2026-11-27T23:35:05+00:00",
   "observations": 1730311,
   "series": 180,
   "summary": {
@@ -590,7 +590,7 @@
       "summary": "1088 (series, year) share totals; 0 fall outside [90%, 102%]",
       "details": {
         "min": 98.65541853502506,
-        "max": 100.00000046512466,
+        "max": 100.00000046512467,
         "outside": []
       }
     },
