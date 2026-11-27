@@ -116,7 +116,7 @@ modules:
 
 lenses:
   # ---------------- Crops ----------------
-  crop_production: { domain: QCL, element: "5510", commodity_set: crops, default_item: "27", scale: sequential, aggregation: sum, symbol: proportional }
+  crop_production: { domain: QCL, element: "5510", commodity_set: crops, default_item: "1717", scale: sequential, aggregation: sum, symbol: proportional }
   crop_area: { domain: QCL, element: "5312", commodity_set: crops, default_item: "27", scale: sequential, aggregation: sum, symbol: proportional }
   crop_yield: { domain: QCL, element: "5412", commodity_set: crops, default_item: "27", scale: sequential, aggregation: ratio, note_key: yield_official }
   crop_share_world: { derived: share_of_world, base_lens: crop_production, scale: sequential, unit: "%" }

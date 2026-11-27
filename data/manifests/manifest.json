@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T22:48:49+00:00",
+  "generated_at": "2026-11-27T23:19:07+00:00",
   "pipeline_version": "0.1.0",
   "settings": {
     "mode": "auto",
@@ -299,10 +299,10 @@
       "series": 4,
       "status_counts": {
         "imputed": 3413,
+        "not_applicable": 16,
         "external": 2925,
         "official": 5176,
         "estimated": 42424,
-        "not_applicable": 16,
         "provisional": 5
       },
       "schema": {
@@ -680,10 +680,10 @@
   "areas_total": 335,
   "areas_by_kind": {
     "country": 238,
-    "group": 59,
     "historical": 9,
+    "region": 28,
     "composite": 1,
-    "region": 28
+    "group": 59
   },
   "geography": {
     "matched_areas": 228,
@@ -778,7 +778,7 @@
   "published_assets": {
     "series_files": 180,
     "area_files": 335,
-    "bytes": 56075012
+    "bytes": 56075018
   },
   "parquet": {
     "path": "data/processed/observations.parquet",

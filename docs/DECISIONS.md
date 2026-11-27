@@ -23,8 +23,8 @@ Each decision records its context, the choice made and its rationale. Decisions 
 
 ## ADR-005 — Frontend stack
 
-- **Decision.** React 19 + TypeScript + Vite 7; MapLibre GL JS 5 for the map; Apache ECharts (modular import) for charts; Zustand for state; i18next for internationalisation; Vitest and Playwright for tests.
-- **Rationale.** These follow the mandate's recommendations. MapLibre 5 is pinned to the 5.24.x line because the 6.x major was released on the day of implementation, too recently to assess. **deck.gl is not used**: country-level choropleths and proportional symbols are handled natively by MapLibre, and deck.gl would add over 1 MB of JavaScript without analytical benefit at this stage. It remains an option for future gridded layers.
+- **Decision.** React 19 + TypeScript 5.9 + Vite 8; MapLibre GL JS 5 for the map; Apache ECharts (modular import) for charts; Zustand for state; i18next for internationalisation; Vitest and Playwright for tests.
+- **Rationale.** These follow the mandate's recommendations. Dependencies are pinned to exact versions published at least two weeks before adoption. MapLibre was first pinned to 5.24.x, but `npm audit` reported a critical advisory (GHSA-jrc7-96c5-q579, XSS sanitiser bypass, affected ≤ 6.4.0) with no fix in the 5.x range, so it is pinned to 6.18.0 (the 6.x line has been released since July 2026). **deck.gl is not used**: country-level choropleths and proportional symbols are handled natively by MapLibre, and deck.gl would add over 1 MB of JavaScript without analytical benefit at this stage. It remains an option for future gridded layers.
 
 ## ADR-006 — No basemap tile provider
 

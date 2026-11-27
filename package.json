@@ -1,0 +1,62 @@
+{
+  "name": "agriworld",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AgriWorld — an independent, open-source atlas of global food and agricultural statistics built on FAOSTAT data.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "py": "node scripts/py.mjs",
+    "data:discover": "node scripts/py.mjs -m agriworld_pipeline discover",
+    "data:download": "node scripts/py.mjs -m agriworld_pipeline download",
+    "data:prepare": "node scripts/py.mjs -m agriworld_pipeline prepare && node scripts/build-geo.mjs",
+    "data:validate": "node scripts/py.mjs -m agriworld_pipeline validate",
+    "data:all": "npm run data:download && npm run data:prepare && npm run data:validate",
+    "data:fetch-release": "node scripts/fetch-data-release.mjs",
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "typecheck": "tsc -b --noEmit",
+    "test": "vitest run",
+    "test:py": "node scripts/py.mjs -m pytest tests/python -q",
+    "test:e2e": "playwright test",
+    "security:secrets": "node scripts/scan-secrets.mjs",
+    "security:audit": "npm audit --omit=dev --audit-level=high",
+    "sbom": "npm sbom --sbom-format cyclonedx --omit dev > sbom.cdx.json"
+  },
+  "dependencies": {
+    "echarts": "6.1.0",
+    "i18next": "27.1.1",
+    "maplibre-gl": "6.18.0",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "react-i18next": "18.0.1",
+    "topojson-client": "3.1.0",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@playwright/test": "1.63.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/geojson": "7946.0.16",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/topojson-client": "3.1.5",
+    "@types/topojson-specification": "1.0.5",
+    "@vitejs/plugin-react": "6.3.0",
+    "eslint": "9.39.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.0.0",
+    "jsdom": "^31.0.1",
+    "mapshaper": "0.7.101",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.2",
+    "vite": "8.3.8",
+    "vitest": "4.1.12"
+  }
+}
