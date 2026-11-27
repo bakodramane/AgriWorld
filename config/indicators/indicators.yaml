@@ -19,7 +19,7 @@ domains:
   GT: { group: emissions, filters: { "Source Code": "3050" } }   # FAO TIER 1 only — do not mix with UNFCCC submissions
   RFN: { group: inputs }
   RP: { group: inputs }
-  OEA: { group: employment, item_column: "Indicator Code", item_label_column: "Indicator", filters: { "Sex Code": "0" } }
+  OEA: { group: employment, item_column: "Indicator Code", item_label_column: "Indicator", filters: { "Sex Code": "1" } }
   TCL: { group: trade }
   WCAD: { group: census, period_type: census }
   CAHD: { group: food_security }
@@ -27,7 +27,7 @@ domains:
 # Commodity sets drive the commodity selectors. `icon` refers to an original SVG symbol in src/assets/icons.
 commodity_sets:
   crops:
-    - { item: "1717", key: cereals, icon: grain, group: true }
+    - { item: "1717", key: cereals, icon: grain, group: true, trade_item: "1944" }
     - { item: "15", key: wheat, icon: wheat }
     - { item: "27", key: rice, icon: rice }
     - { item: "56", key: maize, icon: maize }
@@ -37,10 +37,10 @@ commodity_sets:
     - { item: "116", key: potatoes, icon: root }
     - { item: "236", key: soybeans, icon: bean }
     - { item: "156", key: sugarcane, icon: cane }
-    - { item: "328", key: cotton, icon: cotton }
+    - { item: "328", key: cotton, icon: cotton, trade_item: "767" }
     - { item: "656", key: coffee, icon: coffee }
     - { item: "661", key: cocoa, icon: cocoa }
-    - { item: "254", key: oilpalm, icon: palm }
+    - { item: "254", key: oilpalm, icon: palm, trade_item: "257" }
     - { item: "486", key: bananas, icon: banana }
     - { item: "242", key: groundnuts, icon: bean }
     - { item: "388", key: tomatoes, icon: tomato }
@@ -195,9 +195,16 @@ extra_series:
   - "RP.1357.5157"
 
 # Commodity-level trade quantities for the commodity explorer (major exporters/importers).
+# Items traded in processed form use `trade_item` (cereals -> 1944 Cereals, seed cotton -> 767
+# cotton lint, oil palm fruit -> 257 palm oil); the interface names the traded product explicitly.
 commodity_trade:
   commodity_set: crops
   elements: { exports: "5910", imports: "5610" }
+
+# Percent-unit indicators that may legitimately exceed 100 (ratios to requirements or balances).
+unbounded_percent:
+  - "FS.21010.6121"   # average dietary energy supply adequacy (supply as % of requirement)
+  - "FS.21035.6121"   # cereal import dependency ratio (can exceed 100 when exports and stocks change)
 
 # Series whose later years are UN projections rather than estimates (no flag distinguishes them in
 # the bulk files). Observations from `from_year` onwards receive status `projection` and are

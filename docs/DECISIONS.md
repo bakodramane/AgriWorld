@@ -51,3 +51,17 @@ Each decision records its context, the choice made and its rationale. Decisions 
 ## ADR-011 — Software licence
 
 - **Decision.** Keep the repository's existing MIT licence for software. Data remain under their own licences (FAOSTAT: CC BY 4.0; Natural Earth: public domain), which are documented separately in `docs/DATA_SOURCES.md`.
+
+## ADR-012 — Publication of processed statistical assets
+
+- **Context.** Published assets total about 56 MB uncompressed (about 13 MB gzipped) across about 520 files. Committing them on every monthly refresh would add roughly 13 MB of history each time and mix data review with code review.
+- **Decision.** `public/data/` is generated and Git-ignored. CI rebuilds it from the official bulk files (cached by catalogue date). The data refresh workflow attaches each validated snapshot to a GitHub release (`data-YYYY.MM.DD`) as a tarball with a SHA-256 checksum, so deployments are reproducible and the previous validated release is retained. Small, reviewable metadata stays in Git: `data/manifests/manifest.json`, `validation.json` and `docs/DATA_VALIDATION_REPORT.md`.
+- **Limits.** GitHub Pages sites are limited to 1 GB and release assets to 2 GB per file, both well above current needs.
+
+## ADR-013 — Numeric precision
+
+- **Decision.** Published values are rounded to 12 significant digits. This removes binary floating-point noise and preserves every digit FAOSTAT publishes (at most 10 integer digits and 6 decimals). An earlier 8-digit setting lost precision on nine-digit values, which the independent source cross-check caught.
+
+## ADR-014 — Aggregates with codes below 5000
+
+- **Decision.** Areas are classified as aggregates when their M49 code is a UN M49 region or grouping (for example FAOSTAT 420 "Sub-Saharan Africa", M49 202) or when their name marks a trade aggregate ("excluding intra-trade"), as well as by the FAOSTAT ≥ 5000 code convention. Validation check `area_classification` guards against regressions. This misclassification initially inflated sums of land use by 18%.

@@ -15,7 +15,7 @@ test-results/
 # Data: raw downloads, caches and heavy processed files stay out of Git
 data/raw/
 data/cache/
-data/processed/*.parquet
+data/processed/
 data/processed/*.duckdb
 data/processed/*.duckdb.wal
 
@@ -32,3 +32,7 @@ secrets/
 .idea/
 .vscode/
 *.swp
+
+# Generated statistical assets (rebuilt by `npm run data:prepare` or downloaded from a data release; see ADR-012)
+public/data/
+data/manifests/manifest.previous.json

@@ -81,8 +81,10 @@ def detect_encoding(path: Path, sample_bytes: int = 1 << 20) -> str:
             return "utf8"
         except UnicodeDecodeError:
             continue
-    best = from_bytes(sample).best()
-    return best.encoding if best else "latin-1"
+    # FAOSTAT files are UTF-8 or Western European legacy encodings: restrict the candidates to
+    # avoid exotic mis-detections on short samples.
+    best = from_bytes(sample, cp_isolation=["utf_16", "cp1252", "iso8859_15", "latin_1"]).best()
+    return best.encoding if best else "cp1252"
 
 
 def ensure_utf8(path: Path) -> Path:
@@ -131,6 +133,8 @@ def parse_period(label: str) -> tuple[int | None, int | None]:
     if m := _PERIOD_SPLIT.match(label):
         start, end = m.group(1), m.group(2)
         end_year = int(start[:4 - len(end)] + end) if len(end) < 4 else int(end)
+        if end_year < int(start):  # century rollover, e.g. '1999/00' -> 2000
+            end_year += 100
         return int(start), end_year
     return None, None
 
