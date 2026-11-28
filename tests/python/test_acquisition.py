@@ -145,6 +145,15 @@ def test_settings_describe_never_contains_secrets():
     assert s.describe()["api_credentials_configured"] is True
 
 
+def test_settings_accept_secret_name_aliases():
+    s = _settings(FAOSTAT_USERNAME="alias-user", FAOSTAT_PASSWORD="alias-pass")
+    assert s.has_api_credentials and s.api_username == "alias-user" and s.api_password == "alias-pass"
+    both = _settings(FAOSTAT_USERNAME="alias-user", FAOSTAT_PASSWORD="alias-pass",
+                     FAOSTAT_API_USERNAME="api-user", FAOSTAT_API_PASSWORD="api-pass")
+    assert (both.api_username, both.api_password) == ("api-user", "api-pass")
+    assert "alias-pass" in s.secrets()
+
+
 def test_api_login_and_bearer_header():
     def handler(method, url, headers, params):
         if url.endswith("/auth/login"):

@@ -11,7 +11,7 @@ const patterns = [
   [/gh[pousr]_[A-Za-z0-9]{30,}/, 'GitHub token'],
   [/eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}/, 'JWT'],
   [/Bearer\s+[A-Za-z0-9\-_.]{24,}/, 'bearer token'],
-  [/FAOSTAT_API_(PASSWORD|TOKEN|KEY)\s*=\s*[^\s#]{4,}/, 'FAOSTAT credential assignment'],
+  [/FAOSTAT_(API_)?(PASSWORD|TOKEN|KEY)\s*=\s*[^\s#]{4,}/, 'FAOSTAT credential assignment'],
 ];
 const allow = [/^tests\/python\//, /^scripts\/scan-secrets\.mjs$/, /^pipelines\/agriworld_pipeline\/validation\/checks\.py$/];
 const tracked = execSync('git ls-files', { cwd: root }).toString().split('\n').filter(Boolean);

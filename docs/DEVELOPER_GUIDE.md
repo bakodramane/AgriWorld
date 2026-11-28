@@ -59,7 +59,8 @@ All npm scripts call Python through `scripts/py.mjs`, which finds `.venv` on eve
 - **Full historical ingestion always uses bulk files.**
 - **With working credentials**, `auto` and `api` additionally use the API for discovery and metadata.
 - **`api` fails fast** if authentication does not work.
-- **Credentials** are read only by the pipeline, never logged (`http.redact`), never written to manifests, and never placed in URLs.
+- **Credentials** come from `FAOSTAT_API_USERNAME`/`FAOSTAT_API_PASSWORD` (or the aliases `FAOSTAT_USERNAME`/`FAOSTAT_PASSWORD`), or `FAOSTAT_API_TOKEN`, in the environment or `.env`. In GitHub Actions, the repository secrets `FAOSTAT_USERNAME` and `FAOSTAT_PASSWORD` are passed only to the discovery step of the monthly refresh, the one step that calls the API.
+- They are read only by the pipeline, never logged (`http.redact`), never written to manifests, and never placed in URLs.
 
 ## Adding an indicator
 
