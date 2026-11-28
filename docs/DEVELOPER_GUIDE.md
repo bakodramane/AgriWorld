@@ -28,6 +28,8 @@ npm ci
 Copy-Item .env.example .env
 ```
 
+If PowerShell refuses to run `Activate.ps1` ("running scripts is disabled"), run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once. Avoid OneDrive-synced folders for the clone, because the virtual environment, `node_modules` and FAOSTAT downloads are large.
+
 All npm scripts call Python through `scripts/py.mjs`, which finds `.venv` on every platform.
 
 ## Commands

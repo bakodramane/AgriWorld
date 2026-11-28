@@ -10,7 +10,7 @@
 ## Layout
 - `config/indicators/indicators.yaml` — modules, lenses, commodities and FAOSTAT codes (single source of truth).
 - `pipelines/agriworld_pipeline/` — Python pipeline (acquisition → transformation → validation → publication).
-- `public/data/` — generated static assets (committed so the site builds without re-running the pipeline).
+- `public/data/` — generated static assets (Git-ignored; rebuilt with `npm run data:prepare` or fetched with `npm run data:fetch-release`, see ADR-012).
 - `src/` — React application. `src/services/data.ts` is the only module that fetches data.
 - `tests/python` (pytest), `tests/unit` (Vitest), `tests/e2e` (Playwright).
 
@@ -23,7 +23,7 @@ npm run dev | lint | typecheck | test | test:py | test:e2e | build
 ## Adding an indicator
 1. Find the domain, item and element codes in the bulk file (`npm run data:discover` lists datasets).
 2. Add a lens to `indicators.yaml` and add it to a module.
-3. Add an English and a French definition to `src/locales/*/indicators.json`.
+3. Add `lenses.<id>.title` and `lenses.<id>.def` to `src/locales/en.json` and `src/locales/fr.json` (a unit test checks key parity).
 4. Run `npm run data:prepare && npm run data:validate`, then check `docs/DATA_VALIDATION_REPORT.md`.
 
 ## Style

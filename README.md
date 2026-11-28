@@ -26,6 +26,8 @@ AgriWorld draws real FAOSTAT observations on an interactive world map that borro
 
 ## Quick start
 
+**macOS / Linux (bash or zsh):**
+
 ```bash
 python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
 npm ci
@@ -33,7 +35,18 @@ npm run data:all      # download (≈ 380 MB, cached), harmonise and validate FA
 npm run dev           # http://localhost:5173
 ```
 
-On Windows (PowerShell), use `py -3 -m venv .venv` and `.\.venv\Scripts\Activate.ps1`; the npm commands are identical. See `docs/DEVELOPER_GUIDE.md`.
+**Windows (PowerShell, including the VS Code terminal):**
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1   # if blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+pip install -r requirements.txt
+npm ci
+npm run data:all
+npm run dev
+```
+
+The `npm run` commands find `.venv` automatically on every platform. Avoid cloning into a OneDrive-synced folder: `.venv`, `node_modules` and about 1.5 GB of FAOSTAT files in `data/` will otherwise be synced. See `docs/DEVELOPER_GUIDE.md`.
 
 | Command | Purpose |
 |---|---|
