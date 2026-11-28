@@ -1,0 +1,214 @@
+# AgriWorld indicator configuration — single source of truth for the pipeline and the frontend.
+#
+# Every published series is identified by stable FAOSTAT codes: <domain>.<item>.<element>
+# (plus optional qualifiers). Labels are taken from FAOSTAT code lists (English and French)
+# and are never used as identifiers. Codes below were verified against the bulk files
+# released on the catalogue dates recorded in data/manifests/manifest.json.
+#
+# Adding a new indicator normally only requires adding an entry here and re-running
+# `npm run data:prepare`; the frontend reads the generated catalogue dynamically.
+
+release_label: "AgriWorld data release"
+max_reference_year: 2025   # observations dated after this year are treated as projections and excluded
+
+domains:
+  QCL: { group: production }
+  RL: { group: land }
+  FS: { group: food_security, period_type: multi_year_or_annual }
+  OA: { group: population }
+  GT: { group: emissions, filters: { "Source Code": "3050" } }   # FAO TIER 1 only — do not mix with UNFCCC submissions
+  RFN: { group: inputs }
+  RP: { group: inputs }
+  OEA: { group: employment, item_column: "Indicator Code", item_label_column: "Indicator", filters: { "Sex Code": "1" } }
+  TCL: { group: trade }
+  WCAD: { group: census, period_type: census }
+  CAHD: { group: food_security }
+
+# Commodity sets drive the commodity selectors. `icon` refers to an original SVG symbol in src/assets/icons.
+commodity_sets:
+  crops:
+    - { item: "1717", key: cereals, icon: grain, group: true, trade_item: "1944" }
+    - { item: "15", key: wheat, icon: wheat }
+    - { item: "27", key: rice, icon: rice }
+    - { item: "56", key: maize, icon: maize }
+    - { item: "83", key: sorghum, icon: grain }
+    - { item: "79", key: millet, icon: grain }
+    - { item: "125", key: cassava, icon: root }
+    - { item: "116", key: potatoes, icon: root }
+    - { item: "236", key: soybeans, icon: bean }
+    - { item: "156", key: sugarcane, icon: cane }
+    - { item: "328", key: cotton, icon: cotton, trade_item: "767" }
+    - { item: "656", key: coffee, icon: coffee }
+    - { item: "661", key: cocoa, icon: cocoa }
+    - { item: "254", key: oilpalm, icon: palm, trade_item: "257" }
+    - { item: "486", key: bananas, icon: banana }
+    - { item: "242", key: groundnuts, icon: bean }
+    - { item: "388", key: tomatoes, icon: tomato }
+  livestock_stocks:
+    - { item: "866", key: cattle, icon: cattle, element: "5111" }
+    - { item: "976", key: sheep, icon: sheep, element: "5111" }
+    - { item: "1016", key: goats, icon: goat, element: "5111" }
+    - { item: "1034", key: pigs, icon: pig, element: "5111" }
+    - { item: "1057", key: chickens, icon: chicken, element: "5112" }
+    - { item: "946", key: buffalo, icon: cattle, element: "5111" }
+    - { item: "1126", key: camels, icon: camel, element: "5111" }
+  livestock_products:
+    - { item: "1765", key: meat_total, icon: meat, group: true }
+    - { item: "1780", key: milk_total, icon: milk, group: true }
+    - { item: "1783", key: eggs_primary, icon: egg, group: true }
+  trade_items:
+    - { item: "1882", key: agri_total, icon: market, group: true }
+    - { item: "1944", key: cereals_trade, icon: grain, group: true }
+
+# Unit harmonisation. Conversions are recorded in each observation's transformation history.
+unit_conversions:
+  "1000 An": { to: "An", factor: 1000 }
+
+# Thematic modules. `lenses` are what users choose on the map.
+#  - series: a fixed FAOSTAT series
+#  - measure + commodity_set: one series per commodity
+#  - derived: computed by the pipeline (see docs/METHODOLOGY.md)
+modules:
+  - id: overview
+    icon: globe
+    lenses: [crop_production, agri_land_share, pou, afs_emissions]
+    default_lens: crop_production
+
+  - id: crops
+    icon: wheat
+    lenses: [crop_production, crop_area, crop_yield, crop_share_world, crop_per_capita]
+    default_lens: crop_production
+
+  - id: livestock
+    icon: cattle
+    lenses: [livestock_stocks, livestock_production, livestock_products_per_capita]
+    default_lens: livestock_stocks
+
+  - id: land
+    icon: forest
+    lenses: [agri_land, agri_land_share, cropland, arable_land, permanent_crops, pastures, forest_land, forest_share, cropland_per_capita]
+    default_lens: agri_land_share
+
+  - id: inputs
+    icon: tractor
+    lenses: [nitrogen_per_ha, phosphate_per_ha, potash_per_ha, pesticides_per_ha, irrigation_area, irrigation_share]
+    default_lens: nitrogen_per_ha
+
+  - id: food_security
+    icon: bowl
+    lenses: [pou, undernourished_number, fies_mod_sev, fies_severe, des, protein_supply, fat_supply, healthy_diet_cost, healthy_diet_unaffordable]
+    default_lens: pou
+
+  - id: trade
+    icon: market
+    lenses: [agri_imports_value, agri_exports_value, agri_trade_balance, cereal_imports_qty, cereal_import_dependency]
+    default_lens: agri_trade_balance
+
+  - id: farm_structure
+    icon: farm
+    lenses: [ag_employment, ag_employment_share, rural_population, holdings_number, holdings_avg_area, female_holders_share]
+    default_lens: ag_employment_share
+
+  - id: climate
+    icon: leaf
+    lenses: [afs_emissions, farm_gate_emissions, ipcc_agriculture_emissions, enteric_emissions, afs_emissions_per_capita]
+    default_lens: afs_emissions
+
+lenses:
+  # ---------------- Crops ----------------
+  crop_production: { domain: QCL, element: "5510", commodity_set: crops, default_item: "1717", scale: sequential, aggregation: sum, symbol: proportional }
+  crop_area: { domain: QCL, element: "5312", commodity_set: crops, default_item: "27", scale: sequential, aggregation: sum, symbol: proportional }
+  crop_yield: { domain: QCL, element: "5412", commodity_set: crops, default_item: "27", scale: sequential, aggregation: ratio, note_key: yield_official }
+  crop_share_world: { derived: share_of_world, base_lens: crop_production, scale: sequential, unit: "%" }
+  crop_per_capita: { derived: per_capita, base_lens: crop_production, scale: sequential, unit: "kg/cap", factor: 1000 }
+
+  # ---------------- Livestock ----------------
+  livestock_stocks: { domain: QCL, commodity_set: livestock_stocks, default_item: "866", scale: sequential, aggregation: sum, symbol: proportional, concept: stock }
+  livestock_production: { domain: QCL, element: "5510", commodity_set: livestock_products, default_item: "1765", scale: sequential, aggregation: sum, symbol: proportional, concept: flow }
+  livestock_products_per_capita: { derived: per_capita, base_lens: livestock_production, scale: sequential, unit: "kg/cap", factor: 1000 }
+
+  # ---------------- Land and forests ----------------
+  agri_land: { series: "RL.6610.5110", scale: sequential, aggregation: sum }
+  agri_land_share: { series: "RL.6610.7209", scale: sequential, aggregation: ratio }
+  cropland: { series: "RL.6620.5110", scale: sequential, aggregation: sum }
+  arable_land: { series: "RL.6621.5110", scale: sequential, aggregation: sum }
+  permanent_crops: { series: "RL.6650.5110", scale: sequential, aggregation: sum }
+  pastures: { series: "RL.6655.5110", scale: sequential, aggregation: sum }
+  forest_land: { series: "RL.6646.5110", scale: sequential, aggregation: sum }
+  forest_share: { series: "RL.6646.7209", scale: sequential, aggregation: ratio }
+  cropland_per_capita: { series: "RL.6620.7277", scale: sequential, aggregation: ratio }
+
+  # ---------------- Inputs and resources ----------------
+  nitrogen_per_ha: { series: "RFN.3102.5159", scale: sequential, aggregation: ratio }
+  phosphate_per_ha: { series: "RFN.3103.5159", scale: sequential, aggregation: ratio }
+  potash_per_ha: { series: "RFN.3104.5159", scale: sequential, aggregation: ratio }
+  pesticides_per_ha: { series: "RP.1357.5159", scale: sequential, aggregation: ratio }
+  irrigation_area: { series: "RL.6690.5110", scale: sequential, aggregation: sum }
+  irrigation_share: { series: "RL.6690.7252", scale: sequential, aggregation: ratio }
+
+  # ---------------- Food security and nutrition ----------------
+  pou: { series: "FS.210041.6121", scale: sequential, aggregation: ratio, reverse_good: true, note_key: pou_vs_fies }
+  undernourished_number: { series: "FS.210011.6132", scale: sequential, aggregation: sum, reverse_good: true }
+  fies_mod_sev: { series: "FS.210091.6121", scale: sequential, aggregation: ratio, reverse_good: true, note_key: pou_vs_fies }
+  fies_severe: { series: "FS.210401.6121", scale: sequential, aggregation: ratio, reverse_good: true, note_key: pou_vs_fies }
+  des: { series: "FS.22000.6128", scale: sequential, aggregation: ratio }
+  protein_supply: { series: "FS.21013.6123", scale: sequential, aggregation: ratio }
+  fat_supply: { series: "FS.21061.6123", scale: sequential, aggregation: ratio }
+  healthy_diet_cost: { series: "CAHD.70040.6226", scale: sequential, aggregation: ratio }
+  healthy_diet_unaffordable: { series: "CAHD.7005.6121", scale: sequential, aggregation: ratio, reverse_good: true }
+
+  # ---------------- Trade ----------------
+  agri_imports_value: { series: "TCL.1882.5622", scale: sequential, aggregation: sum, symbol: proportional }
+  agri_exports_value: { series: "TCL.1882.5922", scale: sequential, aggregation: sum, symbol: proportional }
+  agri_trade_balance: { derived: difference, minuend: "TCL.1882.5922", subtrahend: "TCL.1882.5622", scale: diverging, unit: "1000 USD" }
+  cereal_imports_qty: { series: "TCL.1944.5610", scale: sequential, aggregation: sum, symbol: proportional }
+  cereal_import_dependency: { series: "FS.21035.6121", scale: sequential, aggregation: ratio }
+
+  # ---------------- Employment and farm structure ----------------
+  ag_employment: { series: "OEA.21144.6199", scale: sequential, aggregation: sum }
+  ag_employment_share: { series: "OEA.21156.6121", scale: sequential, aggregation: ratio }
+  rural_population: { series: "OA.3010.551", scale: sequential, aggregation: sum }
+  holdings_number: { series: "WCAD.27002.60850", scale: sequential, aggregation: sum, period: census }
+  holdings_avg_area: { series: "WCAD.27002.5017", scale: sequential, aggregation: ratio, period: census }
+  female_holders_share: { series: "WCAD.2700510.62020", scale: sequential, aggregation: ratio, period: census }
+
+  # ---------------- Climate and sustainability ----------------
+  afs_emissions: { series: "GT.6518.723113", scale: sequential, aggregation: sum, reverse_good: true, note_key: emissions_boundary }
+  farm_gate_emissions: { series: "GT.6996.723113", scale: sequential, aggregation: sum, reverse_good: true, note_key: emissions_boundary }
+  ipcc_agriculture_emissions: { series: "GT.1711.723113", scale: sequential, aggregation: sum, reverse_good: true, note_key: emissions_boundary }
+  enteric_emissions: { series: "GT.5058.723113", scale: sequential, aggregation: sum, reverse_good: true, note_key: emissions_boundary }
+  afs_emissions_per_capita: { derived: per_capita, base_series: "GT.6518.723113", scale: sequential, unit: "t CO2eq/cap", factor: 1000, reverse_good: true }
+
+# Additional series extracted for country profiles, denominators and validation (not map lenses).
+extra_series:
+  - "OA.3010.511"      # total population (denominator for per-capita indicators)
+  - "RL.6601.5110"     # land area
+  - "QCL.1717.5312"
+  - "QCL.1717.5412"
+  - "TCL.1944.5910"    # cereal exports (quantity)
+  - "FS.21010.6121"    # dietary energy supply adequacy
+  - "WCAD.27002.50260" # area of holdings
+  - "WCAD.2700510.60850"
+  - "WCAD.2700520.60850"
+  - "OEA.21085.6228"   # agriculture value added per worker
+  - "RFN.3102.5157"
+  - "RP.1357.5157"
+
+# Commodity-level trade quantities for the commodity explorer (major exporters/importers).
+# Items traded in processed form use `trade_item` (cereals -> 1944 Cereals, seed cotton -> 767
+# cotton lint, oil palm fruit -> 257 palm oil); the interface names the traded product explicitly.
+commodity_trade:
+  commodity_set: crops
+  elements: { exports: "5910", imports: "5610" }
+
+# Percent-unit indicators that may legitimately exceed 100 (ratios to requirements or balances).
+unbounded_percent:
+  - "FS.21010.6121"   # average dietary energy supply adequacy (supply as % of requirement)
+  - "FS.21035.6121"   # cereal import dependency ratio (can exceed 100 when exports and stocks change)
+
+# Series whose later years are UN projections rather than estimates (no flag distinguishes them in
+# the bulk files). Observations from `from_year` onwards receive status `projection` and are
+# excluded from published assets. Verify against the domain metadata at each release.
+projections:
+  "OA.3010.511": { from_year: 2024, note: "UN World Population Prospects: values after the estimates period are medium-variant projections." }
+  "OA.3010.551": { from_year: 2019, note: "UN World Urbanization Prospects 2018: values after 2018 are projections." }

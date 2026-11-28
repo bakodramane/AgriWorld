@@ -1,0 +1,1186 @@
+{
+  "generated_at": "2026-11-27T23:35:05+00:00",
+  "observations": 1730311,
+  "series": 180,
+  "summary": {
+    "pass": 18,
+    "warn": 1,
+    "fail": 0
+  },
+  "results": [
+    {
+      "check": "duplicate_observations",
+      "status": "pass",
+      "summary": "0 duplicated (series, area, period) keys",
+      "details": []
+    },
+    {
+      "check": "units",
+      "status": "pass",
+      "summary": "0 series with mixed units; 0 with empty units",
+      "details": {
+        "mixed": [],
+        "empty": []
+      }
+    },
+    {
+      "check": "geographical_codes",
+      "status": "pass",
+      "summary": "0 null area codes; 0 unknown areas; 0 countries without M49",
+      "details": {
+        "unknown": [],
+        "countries_without_m49": []
+      }
+    },
+    {
+      "check": "area_classification",
+      "status": "pass",
+      "summary": "0 areas classified as countries look like aggregates",
+      "details": []
+    },
+    {
+      "check": "unexpected_negative_values",
+      "status": "pass",
+      "summary": "0 unexpected negative values",
+      "details": []
+    },
+    {
+      "check": "impossible_percentages",
+      "status": "pass",
+      "summary": "0 percentages outside [0, 100]",
+      "details": []
+    },
+    {
+      "check": "invalid_years",
+      "status": "pass",
+      "summary": "0 published observations with invalid reference periods (horizon 2025)",
+      "details": []
+    },
+    {
+      "check": "identifier_consistency",
+      "status": "pass",
+      "summary": "0 item codes with several labels; 0 area codes with several M49 codes",
+      "details": {
+        "items": [],
+        "areas": []
+      }
+    },
+    {
+      "check": "missing_flags",
+      "status": "pass",
+      "summary": "0 source observations without a flag (0.000%)",
+      "details": []
+    },
+    {
+      "check": "observation_status",
+      "status": "pass",
+      "summary": "11 distinct statuses; 89025 true zeros kept as zeros; missing values never replaced by zero",
+      "details": {
+        "status_counts": {
+          "official": 670363,
+          "estimated": 456232,
+          "derived": 361876,
+          "external": 106584,
+          "imputed": 91980,
+          "projection": 29579,
+          "not_applicable": 6501,
+          "missing": 3176,
+          "suppressed": 2040,
+          "censored": 1975,
+          "provisional": 5
+        },
+        "true_zeros": 89025,
+        "missing_with_null_value": 11717,
+        "missing_with_value": 0
+      }
+    },
+    {
+      "check": "world_aggregate_consistency",
+      "status": "warn",
+      "summary": "3754 (series, year) pairs compared; 36 (1.0%) deviate by more than 2% from the official World aggregate (expected where FAOSTAT world totals include non-reporting areas or where trade aggregates differ from the sum of reporters)",
+      "details": {
+        "by_series": [
+          {
+            "series_id": "FS.210011.6132",
+            "max_dev": 0.10236695311322175,
+            "median_dev": 0.06988848468128744
+          },
+          {
+            "series_id": "QCL.1783.5510",
+            "max_dev": 0.04352202471286892,
+            "median_dev": 2.047499334523195e-07
+          },
+          {
+            "series_id": "QCL.1057.5112",
+            "max_dev": 0.029300238830406555,
+            "median_dev": 3.8042623928813413e-07
+          },
+          {
+            "series_id": "QCL.656.5510",
+            "max_dev": 0.013445814649748922,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "QCL.656.5312",
+            "max_dev": 0.01183715965230736,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "OEA.21144.6199",
+            "max_dev": 0.01111561542868822,
+            "median_dev": 3.337735554609367e-08
+          },
+          {
+            "series_id": "QCL.328.5510",
+            "max_dev": 0.010815956816581873,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "QCL.328.5312",
+            "max_dev": 0.009190009142615696,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "QCL.1780.5510",
+            "max_dev": 0.00891139111540562,
+            "median_dev": 1.3194667580762598e-11
+          },
+          {
+            "series_id": "GT.6518.723113",
+            "max_dev": 0.005917382128227566,
+            "median_dev": 0.0005755440189459948
+          },
+          {
+            "series_id": "QCL.156.5510",
+            "max_dev": 0.003658764527277425,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "QCL.866.5111",
+            "max_dev": 0.0035125587867766983,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "QCL.1765.5510",
+            "max_dev": 0.0033893738113845995,
+            "median_dev": 1.3518584918159604e-07
+          },
+          {
+            "series_id": "GT.5058.723113",
+            "max_dev": 0.003197591584473636,
+            "median_dev": 2.4547718302514454e-09
+          },
+          {
+            "series_id": "QCL.156.5312",
+            "max_dev": 0.0027860922355781303,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "QCL.242.5510",
+            "max_dev": 0.0025189905234076493,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "GT.1711.723113",
+            "max_dev": 0.0021027249522241886,
+            "median_dev": 7.426704464186251e-07
+          },
+          {
+            "series_id": "QCL.661.5510",
+            "max_dev": 0.0019203628659236749,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "TCL.1944.5610",
+            "max_dev": 0.0018128169396266491,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "QCL.661.5312",
+            "max_dev": 0.0016817225416672077,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "GT.6996.723113",
+            "max_dev": 0.001653397589379435,
+            "median_dev": 1.82810898197161e-07
+          },
+          {
+            "series_id": "QCL.242.5312",
+            "max_dev": 0.0016046133275010588,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "RL.6650.5110",
+            "max_dev": 0.0015402441970442382,
+            "median_dev": 2.1822209539390514e-07
+          },
+          {
+            "series_id": "TCL.1882.5922",
+            "max_dev": 0.0015180976385532619,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "QCL.56.5312",
+            "max_dev": 0.001244884834757043,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "RL.6646.5110",
+            "max_dev": 0.0011625417843006414,
+            "median_dev": 1.3293493814625634e-06
+          },
+          {
+            "series_id": "RL.6620.5110",
+            "max_dev": 0.0011351794387070013,
+            "median_dev": 8.467476830809062e-09
+          },
+          {
+            "series_id": "QCL.254.5510",
+            "max_dev": 0.0011323812143789747,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "QCL.254.5312",
+            "max_dev": 0.0011218318715121578,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "QCL.388.5510",
+            "max_dev": 0.001094642222851494,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "RL.6610.5110",
+            "max_dev": 0.0010862573877873372,
+            "median_dev": 3.3355840867166364e-09
+          },
+          {
+            "series_id": "RL.6621.5110",
+            "max_dev": 0.001078816604093591,
+            "median_dev": 5.638844058353243e-09
+          },
+          {
+            "series_id": "RL.6655.5110",
+            "max_dev": 0.0010608455736967892,
+            "median_dev": 3.6660816604694446e-09
+          },
+          {
+            "series_id": "TCL.1882.5622",
+            "max_dev": 0.0009223972853810158,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "QCL.125.5510",
+            "max_dev": 0.0008925680995149898,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "QCL.1034.5111",
+            "max_dev": 0.0007542660070510854,
+            "median_dev": 1.1968261696693183e-06
+          },
+          {
+            "series_id": "QCL.125.5312",
+            "max_dev": 0.000676945743075752,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "QCL.83.5510",
+            "max_dev": 0.0006594489421111183,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "QCL.388.5312",
+            "max_dev": 0.0006479365233108547,
+            "median_dev": 0.0
+          },
+          {
+            "series_id": "QCL.976.5111",
+            "max_dev": 0.0006283689600403708,
+            "median_dev": 0.0
+          }
+        ],
+        "tolerance": 0.02
+      }
+    },
+    {
+      "check": "regional_membership",
+      "status": "pass",
+      "summary": "Mapped subregion membership reproduces official QCL.1717.5510 2020 subregion aggregates within 0.00% (worst case)",
+      "details": [
+        {
+          "region": "Eastern Africa",
+          "official": 72443451.15,
+          "sum_of_mapped_members": 72443451.16,
+          "deviation": 0.0,
+          "members": 18
+        },
+        {
+          "region": "Middle Africa",
+          "official": 13576157.74,
+          "sum_of_mapped_members": 13576157.75,
+          "deviation": 0.0,
+          "members": 9
+        },
+        {
+          "region": "Northern Africa",
+          "official": 37663837.41,
+          "sum_of_mapped_members": 37663837.42,
+          "deviation": 0.0,
+          "members": 7
+        },
+        {
+          "region": "Southern Africa",
+          "official": 19240365.48,
+          "sum_of_mapped_members": 19240365.48,
+          "deviation": 0.0,
+          "members": 5
+        },
+        {
+          "region": "Western Africa",
+          "official": 71406389.38,
+          "sum_of_mapped_members": 71406389.38,
+          "deviation": 0.0,
+          "members": 17
+        },
+        {
+          "region": "Northern America",
+          "official": 498574169.82,
+          "sum_of_mapped_members": 498574169.82,
+          "deviation": 0.0,
+          "members": 5
+        },
+        {
+          "region": "Central America",
+          "official": 41787819.79,
+          "sum_of_mapped_members": 41787819.8,
+          "deviation": 0.0,
+          "members": 8
+        },
+        {
+          "region": "Caribbean",
+          "official": 1819450.08,
+          "sum_of_mapped_members": 1819450.07,
+          "deviation": 0.0,
+          "members": 25
+        },
+        {
+          "region": "South America",
+          "official": 242764246.83,
+          "sum_of_mapped_members": 242764246.82,
+          "deviation": 0.0,
+          "members": 13
+        },
+        {
+          "region": "Central Asia",
+          "official": 31926294.62,
+          "sum_of_mapped_members": 31926294.62,
+          "deviation": 0.0,
+          "members": 5
+        },
+        {
+          "region": "Eastern Asia",
+          "official": 639023465.3,
+          "sum_of_mapped_members": 639023465.29,
+          "deviation": 0.0,
+          "members": 8
+        },
+        {
+          "region": "Southern Asia",
+          "official": 495131590.33,
+          "sum_of_mapped_members": 495131590.34000003,
+          "deviation": 0.0,
+          "members": 9
+        },
+        {
+          "region": "South-eastern Asia",
+          "official": 226215266.69,
+          "sum_of_mapped_members": 226215266.69,
+          "deviation": 0.0,
+          "members": 11
+        },
+        {
+          "region": "Western Asia",
+          "official": 58301285.98,
+          "sum_of_mapped_members": 58301285.98,
+          "deviation": 0.0,
+          "members": 18
+        },
+        {
+          "region": "Eastern Europe",
+          "official": 294353031.55,
+          "sum_of_mapped_members": 294353031.55,
+          "deviation": 0.0,
+          "members": 10
+        },
+        {
+          "region": "Northern Europe",
+          "official": 52685566.0,
+          "sum_of_mapped_members": 52685566.0,
+          "deviation": 0.0,
+          "members": 12
+        },
+        {
+          "region": "Southern Europe",
+          "official": 67607070.93,
+          "sum_of_mapped_members": 67607070.93,
+          "deviation": 0.0,
+          "members": 15
+        },
+        {
+          "region": "Western Europe",
+          "official": 111091745.0,
+          "sum_of_mapped_members": 111091745.0,
+          "deviation": 0.0,
+          "members": 9
+        },
+        {
+          "region": "Australia and New Zealand",
+          "official": 50353981.29,
+          "sum_of_mapped_members": 50353981.29,
+          "deviation": 0.0,
+          "members": 3
+        },
+        {
+          "region": "Melanesia",
+          "official": 43190.23,
+          "sum_of_mapped_members": 43190.229999999996,
+          "deviation": 0.0,
+          "members": 5
+        },
+        {
+          "region": "Micronesia",
+          "official": 288.0,
+          "sum_of_mapped_members": 288.0,
+          "deviation": 0.0,
+          "members": 7
+        }
+      ]
+    },
+    {
+      "check": "official_yield_consistency",
+      "status": "pass",
+      "summary": "Official yields agree with production \u00f7 area harvested within 1% for 99.32% of 144021 observations",
+      "details": [
+        {
+          "item": "1717",
+          "key": "cereals",
+          "compared": 12847,
+          "within_1pct": 12809,
+          "max_relative_deviation": 0.2619
+        },
+        {
+          "item": "15",
+          "key": "wheat",
+          "compared": 9087,
+          "within_1pct": 9053,
+          "max_relative_deviation": 0.5
+        },
+        {
+          "item": "27",
+          "key": "rice",
+          "compared": 9294,
+          "within_1pct": 9285,
+          "max_relative_deviation": 0.0294
+        },
+        {
+          "item": "56",
+          "key": "maize",
+          "compared": 11741,
+          "within_1pct": 11685,
+          "max_relative_deviation": 0.2619
+        },
+        {
+          "item": "83",
+          "key": "sorghum",
+          "compared": 8346,
+          "within_1pct": 8252,
+          "max_relative_deviation": 0.0983
+        },
+        {
+          "item": "79",
+          "key": "millet",
+          "compared": 6541,
+          "within_1pct": 6510,
+          "max_relative_deviation": 0.3602
+        },
+        {
+          "item": "125",
+          "key": "cassava",
+          "compared": 7658,
+          "within_1pct": 7522,
+          "max_relative_deviation": 0.3983
+        },
+        {
+          "item": "116",
+          "key": "potatoes",
+          "compared": 11070,
+          "within_1pct": 10990,
+          "max_relative_deviation": 0.5
+        },
+        {
+          "item": "236",
+          "key": "soybeans",
+          "compared": 6834,
+          "within_1pct": 6810,
+          "max_relative_deviation": 0.1125
+        },
+        {
+          "item": "156",
+          "key": "sugarcane",
+          "compared": 8158,
+          "within_1pct": 8094,
+          "max_relative_deviation": 0.4004
+        },
+        {
+          "item": "328",
+          "key": "cotton",
+          "compared": 7478,
+          "within_1pct": 7447,
+          "max_relative_deviation": 0.1576
+        },
+        {
+          "item": "656",
+          "key": "coffee",
+          "compared": 6472,
+          "within_1pct": 6417,
+          "max_relative_deviation": 0.4862
+        },
+        {
+          "item": "661",
+          "key": "cocoa",
+          "compared": 4942,
+          "within_1pct": 4932,
+          "max_relative_deviation": 0.09
+        },
+        {
+          "item": "254",
+          "key": "oilpalm",
+          "compared": 3809,
+          "within_1pct": 3809,
+          "max_relative_deviation": 0.0008
+        },
+        {
+          "item": "486",
+          "key": "bananas",
+          "compared": 9389,
+          "within_1pct": 9268,
+          "max_relative_deviation": 0.36
+        },
+        {
+          "item": "242",
+          "key": "groundnuts",
+          "compared": 8814,
+          "within_1pct": 8766,
+          "max_relative_deviation": 0.156
+        },
+        {
+          "item": "388",
+          "key": "tomatoes",
+          "compared": 11541,
+          "within_1pct": 11390,
+          "max_relative_deviation": 0.5
+        }
+      ]
+    },
+    {
+      "check": "share_of_world_totals",
+      "status": "pass",
+      "summary": "1088 (series, year) share totals; 0 fall outside [90%, 102%]",
+      "details": {
+        "min": 98.65541853502506,
+        "max": 100.00000046512467,
+        "outside": []
+      }
+    },
+    {
+      "check": "schema_changes",
+      "status": "pass",
+      "summary": "No previous manifest: baseline established",
+      "details": {}
+    },
+    {
+      "check": "coverage_changes",
+      "status": "pass",
+      "summary": "No previous manifest: baseline established",
+      "details": {}
+    },
+    {
+      "check": "published_assets",
+      "status": "pass",
+      "summary": "0 missing assets referenced by lenses",
+      "details": []
+    },
+    {
+      "check": "source_crosscheck",
+      "status": "pass",
+      "summary": "68860 published observations re-read from the original FAOSTAT CSV files; 0 mismatches",
+      "details": {
+        "by_area": {
+          "Brazil": 7352,
+          "Burkina Faso": 6096,
+          "China, mainland": 7298,
+          "France": 5890,
+          "India": 7293,
+          "Italy": 6240,
+          "Uganda": 6916,
+          "United States of America": 6886,
+          "World": 7669,
+          "Afghanistan": 4646,
+          "USSR (historical)": 2574
+        },
+        "series_checked": 141,
+        "mismatches": [],
+        "examples": [
+          {
+            "series": "CAHD.70040.6226",
+            "area": "Brazil",
+            "period": "2020",
+            "source": "3.69",
+            "flag": "E",
+            "published": 3.69,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.70040.6226",
+            "area": "Brazil",
+            "period": "2024",
+            "source": "4.69",
+            "flag": "E",
+            "published": 4.69,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.7005.6121",
+            "area": "Brazil",
+            "period": "2020",
+            "source": "20.8",
+            "flag": "E",
+            "published": 20.8,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.7005.6121",
+            "area": "Brazil",
+            "period": "2024",
+            "source": "21.4",
+            "flag": "E",
+            "published": 21.4,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.70040.6226",
+            "area": "Burkina Faso",
+            "period": "2020",
+            "source": "2.80",
+            "flag": "E",
+            "published": 2.8,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.70040.6226",
+            "area": "Burkina Faso",
+            "period": "2024",
+            "source": "3.73",
+            "flag": "E",
+            "published": 3.73,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.7005.6121",
+            "area": "Burkina Faso",
+            "period": "2020",
+            "source": "63.2",
+            "flag": "E",
+            "published": 63.2,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.7005.6121",
+            "area": "Burkina Faso",
+            "period": "2024",
+            "source": "65.1",
+            "flag": "E",
+            "published": 65.1,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.70040.6226",
+            "area": "China, mainland",
+            "period": "2020",
+            "source": "3.16",
+            "flag": "E",
+            "published": 3.16,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.70040.6226",
+            "area": "China, mainland",
+            "period": "2024",
+            "source": "3.60",
+            "flag": "E",
+            "published": 3.6,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.7005.6121",
+            "area": "China, mainland",
+            "period": "2020",
+            "source": "24.8",
+            "flag": "E",
+            "published": 24.8,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.7005.6121",
+            "area": "China, mainland",
+            "period": "2024",
+            "source": "12.9",
+            "flag": "E",
+            "published": 12.9,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.70040.6226",
+            "area": "France",
+            "period": "2020",
+            "source": "2.94",
+            "flag": "E",
+            "published": 2.94,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.70040.6226",
+            "area": "France",
+            "period": "2024",
+            "source": "4.00",
+            "flag": "E",
+            "published": 4,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.7005.6121",
+            "area": "France",
+            "period": "2020",
+            "source": "3.2",
+            "flag": "E",
+            "published": 3.2,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.7005.6121",
+            "area": "France",
+            "period": "2024",
+            "source": "3.6",
+            "flag": "E",
+            "published": 3.6,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.70040.6226",
+            "area": "India",
+            "period": "2020",
+            "source": "3.23",
+            "flag": "E",
+            "published": 3.23,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.70040.6226",
+            "area": "India",
+            "period": "2024",
+            "source": "4.07",
+            "flag": "E",
+            "published": 4.07,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.7005.6121",
+            "area": "India",
+            "period": "2020",
+            "source": "56.2",
+            "flag": "E",
+            "published": 56.2,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.7005.6121",
+            "area": "India",
+            "period": "2024",
+            "source": "40.6",
+            "flag": "E",
+            "published": 40.6,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.70040.6226",
+            "area": "Italy",
+            "period": "2020",
+            "source": "3.09",
+            "flag": "E",
+            "published": 3.09,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.70040.6226",
+            "area": "Italy",
+            "period": "2024",
+            "source": "4.37",
+            "flag": "E",
+            "published": 4.37,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.7005.6121",
+            "area": "Italy",
+            "period": "2020",
+            "source": "9.5",
+            "flag": "E",
+            "published": 9.5,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.7005.6121",
+            "area": "Italy",
+            "period": "2024",
+            "source": "8.5",
+            "flag": "E",
+            "published": 8.5,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.70040.6226",
+            "area": "Uganda",
+            "period": "2020",
+            "source": "2.90",
+            "flag": "E",
+            "published": 2.9,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.70040.6226",
+            "area": "Uganda",
+            "period": "2024",
+            "source": "3.65",
+            "flag": "E",
+            "published": 3.65,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.7005.6121",
+            "area": "Uganda",
+            "period": "2020",
+            "source": "75.1",
+            "flag": "E",
+            "published": 75.1,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.7005.6121",
+            "area": "Uganda",
+            "period": "2024",
+            "source": "74.4",
+            "flag": "E",
+            "published": 74.4,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.70040.6226",
+            "area": "United States of America",
+            "period": "2020",
+            "source": "2.28",
+            "flag": "E",
+            "published": 2.28,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.70040.6226",
+            "area": "United States of America",
+            "period": "2024",
+            "source": "2.79",
+            "flag": "E",
+            "published": 2.79,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.7005.6121",
+            "area": "United States of America",
+            "period": "2020",
+            "source": "3.7",
+            "flag": "E",
+            "published": 3.7,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.7005.6121",
+            "area": "United States of America",
+            "period": "2024",
+            "source": "4.6",
+            "flag": "E",
+            "published": 4.6,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.7005.6121",
+            "area": "World",
+            "period": "2020",
+            "source": "39.6",
+            "flag": "E",
+            "published": 39.6,
+            "published_flag": "E"
+          },
+          {
+            "series": "CAHD.7005.6121",
+            "area": "World",
+            "period": "2024",
+            "source": "34.3",
+            "flag": "E",
+            "published": 34.3,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.21010.6121",
+            "area": "Afghanistan",
+            "period": "2023-2025",
+            "source": "108",
+            "flag": "E",
+            "published": 108,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.22000.6128",
+            "area": "Afghanistan",
+            "period": "2023-2025",
+            "source": "2313",
+            "flag": "E",
+            "published": 2313,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.210041.6121",
+            "area": "Afghanistan",
+            "period": "2023-2025",
+            "source": "27.8",
+            "flag": "E",
+            "published": 27.8,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.210011.6132",
+            "area": "Afghanistan",
+            "period": "2023-2025",
+            "source": "11.9",
+            "flag": "E",
+            "published": 11.9,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.210401.6121",
+            "area": "Afghanistan",
+            "period": "2023-2025",
+            "source": "30.2",
+            "flag": "E",
+            "published": 30.2,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.210091.6121",
+            "area": "Afghanistan",
+            "period": "2023-2025",
+            "source": "77.8",
+            "flag": "E",
+            "published": 77.8,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.21010.6121",
+            "area": "Brazil",
+            "period": "2023-2025",
+            "source": "138",
+            "flag": "E",
+            "published": 138,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.22000.6128",
+            "area": "Brazil",
+            "period": "2023-2025",
+            "source": "3396",
+            "flag": "E",
+            "published": 3396,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.210041.6121",
+            "area": "Brazil",
+            "period": "2023-2025",
+            "source": "<2.5",
+            "flag": "E",
+            "published": null,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.210011.6132",
+            "area": "Brazil",
+            "period": "2023-2025",
+            "source": "",
+            "flag": "Q",
+            "published": null,
+            "published_flag": "Q"
+          },
+          {
+            "series": "FS.210401.6121",
+            "area": "Brazil",
+            "period": "2023-2025",
+            "source": "0.6",
+            "flag": "A",
+            "published": 0.6,
+            "published_flag": "A"
+          },
+          {
+            "series": "FS.210091.6121",
+            "area": "Brazil",
+            "period": "2023-2025",
+            "source": "9.6",
+            "flag": "A",
+            "published": 9.6,
+            "published_flag": "A"
+          },
+          {
+            "series": "FS.21010.6121",
+            "area": "Burkina Faso",
+            "period": "2023-2025",
+            "source": "124",
+            "flag": "E",
+            "published": 124,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.22000.6128",
+            "area": "Burkina Faso",
+            "period": "2023-2025",
+            "source": "2826",
+            "flag": "E",
+            "published": 2826,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.210041.6121",
+            "area": "Burkina Faso",
+            "period": "2023-2025",
+            "source": "11.7",
+            "flag": "E",
+            "published": 11.7,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.210011.6132",
+            "area": "Burkina Faso",
+            "period": "2023-2025",
+            "source": "2.8",
+            "flag": "E",
+            "published": 2.8,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.210401.6121",
+            "area": "Burkina Faso",
+            "period": "2023-2025",
+            "source": "7.3",
+            "flag": "E",
+            "published": 7.3,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.210091.6121",
+            "area": "Burkina Faso",
+            "period": "2023-2025",
+            "source": "41.2",
+            "flag": "E",
+            "published": 41.2,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.21010.6121",
+            "area": "China, mainland",
+            "period": "2023-2025",
+            "source": "142",
+            "flag": "E",
+            "published": 142,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.22000.6128",
+            "area": "China, mainland",
+            "period": "2023-2025",
+            "source": "3504",
+            "flag": "E",
+            "published": 3504,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.210041.6121",
+            "area": "China, mainland",
+            "period": "2023-2025",
+            "source": "<2.5",
+            "flag": "E",
+            "published": null,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.210011.6132",
+            "area": "China, mainland",
+            "period": "2023-2025",
+            "source": "",
+            "flag": "Q",
+            "published": null,
+            "published_flag": "Q"
+          },
+          {
+            "series": "FS.210401.6121",
+            "area": "China, mainland",
+            "period": "2023-2025",
+            "source": "",
+            "flag": "Q",
+            "published": null,
+            "published_flag": "Q"
+          },
+          {
+            "series": "FS.210091.6121",
+            "area": "China, mainland",
+            "period": "2023-2025",
+            "source": "",
+            "flag": "Q",
+            "published": null,
+            "published_flag": "Q"
+          },
+          {
+            "series": "FS.21010.6121",
+            "area": "France",
+            "period": "2023-2025",
+            "source": "141",
+            "flag": "E",
+            "published": 141,
+            "published_flag": "E"
+          },
+          {
+            "series": "FS.22000.6128",
+            "area": "France",
+            "period": "2023-2025",
+            "source": "3524",
+            "flag": "E",
+            "published": 3524,
+            "published_flag": "E"
+          }
+        ]
+      }
+    },
+    {
+      "check": "secret_scan",
+      "status": "pass",
+      "summary": "0 potential secrets in published assets and manifests",
+      "details": []
+    }
+  ]
+}

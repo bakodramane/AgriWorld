@@ -1,0 +1,610 @@
+{
+  "app": {
+    "name": "AgriWorld",
+    "tagline": "An atlas of the world's food and agriculture",
+    "disclaimer_short": "Independent prototype — not an official FAO product",
+    "loading": "Surveying the fields…",
+    "error_title": "The data could not be loaded",
+    "error_body": "AgriWorld could not reach its statistical files. Check your connection and try again.",
+    "retry": "Try again",
+    "skip_to_panel": "Skip to the information panel"
+  },
+  "nav": {
+    "modules": "Themes",
+    "lenses": "Indicators",
+    "commodity": "Commodity",
+    "search": "Search countries, commodities and indicators",
+    "search_short": "Search",
+    "compare": "Compare",
+    "rankings": "Rankings",
+    "advisers": "Advisers",
+    "stories": "Stories",
+    "almanac": "Almanac",
+    "share": "Share",
+    "settings": "Settings",
+    "overview": "Overview",
+    "profile": "Country profile",
+    "close": "Close",
+    "open_panel": "Open panel",
+    "reset_map": "Reset map",
+    "fullscreen": "Full screen",
+    "no_results": "No matches"
+  },
+  "modules": {
+    "overview": {
+      "title": "Global overview",
+      "desc": "Headline indicators across all themes."
+    },
+    "crops": {
+      "title": "Crops and production",
+      "desc": "Production, area harvested and yields of major crops."
+    },
+    "livestock": {
+      "title": "Livestock",
+      "desc": "Animal stocks and livestock products, kept conceptually distinct."
+    },
+    "land": {
+      "title": "Land and forests",
+      "desc": "Agricultural land, cropland, pastures and forest area."
+    },
+    "inputs": {
+      "title": "Inputs and resources",
+      "desc": "Fertilisers, pesticides and irrigation."
+    },
+    "food_security": {
+      "title": "Food security and nutrition",
+      "desc": "Undernourishment, food insecurity, diets and their cost."
+    },
+    "trade": {
+      "title": "Trade and food balances",
+      "desc": "Agricultural imports, exports and import dependency."
+    },
+    "farm_structure": {
+      "title": "Farm structure and employment",
+      "desc": "Agricultural employment, rural population and census results."
+    },
+    "climate": {
+      "title": "Climate and sustainability",
+      "desc": "Greenhouse gas emissions from agrifood systems."
+    }
+  },
+  "lenses": {
+    "crop_production": {
+      "title": "Production",
+      "def": "Quantity of the crop harvested in the calendar year, in tonnes (FAOSTAT element 5510)."
+    },
+    "crop_area": {
+      "title": "Area harvested",
+      "def": "Area from which the crop was gathered, in hectares (element 5312). Excludes area sown but not harvested."
+    },
+    "crop_yield": {
+      "title": "Yield",
+      "def": "Production per unit of area harvested (kg/ha), as published by FAOSTAT (element 5412)."
+    },
+    "crop_share_world": {
+      "title": "Share of world production",
+      "def": "Country production as a percentage of FAOSTAT world production in the same year (derived)."
+    },
+    "crop_per_capita": {
+      "title": "Production per person",
+      "def": "Production divided by total population in the same year, in kilograms per person (derived)."
+    },
+    "livestock_stocks": {
+      "title": "Livestock population",
+      "def": "Number of live animals present in the country (stocks, head), usually at a reference date in the year. Stocks are not production."
+    },
+    "livestock_production": {
+      "title": "Livestock products",
+      "def": "Production of meat, milk or eggs in tonnes (a flow during the year, distinct from animal stocks)."
+    },
+    "livestock_products_per_capita": {
+      "title": "Livestock products per person",
+      "def": "Production of the livestock product divided by total population, in kilograms per person (derived)."
+    },
+    "agri_land": {
+      "title": "Agricultural land",
+      "def": "Cropland plus permanent meadows and pastures (FAOSTAT item 6610). Do not add it to its components."
+    },
+    "agri_land_share": {
+      "title": "Agricultural land share",
+      "def": "Agricultural land as a percentage of land area, as published by FAOSTAT."
+    },
+    "cropland": {
+      "title": "Cropland",
+      "def": "Arable land plus land under permanent crops (item 6620)."
+    },
+    "arable_land": {
+      "title": "Arable land",
+      "def": "Land under temporary crops, temporary meadows and temporary fallow (item 6621)."
+    },
+    "permanent_crops": {
+      "title": "Permanent crops",
+      "def": "Land cultivated with long-term crops that need not be replanted for several years, e.g. coffee, cocoa, fruit trees (item 6650)."
+    },
+    "pastures": {
+      "title": "Meadows and pastures",
+      "def": "Land used permanently (five years or more) for herbaceous forage crops (item 6655)."
+    },
+    "forest_land": {
+      "title": "Forest land",
+      "def": "Land spanning more than 0.5 ha with trees higher than 5 m and canopy cover above 10% (FAO Forest Resources Assessment definition). Available from 1990."
+    },
+    "forest_share": {
+      "title": "Forest share of land",
+      "def": "Forest land as a percentage of land area, as published by FAOSTAT."
+    },
+    "cropland_per_capita": {
+      "title": "Cropland per person",
+      "def": "Cropland area per person (ha per capita), as published by FAOSTAT."
+    },
+    "nitrogen_per_ha": {
+      "title": "Nitrogen use per hectare",
+      "def": "Agricultural use of nitrogen fertilisers (N nutrient) per hectare of cropland, as published by FAOSTAT."
+    },
+    "phosphate_per_ha": {
+      "title": "Phosphate use per hectare",
+      "def": "Agricultural use of phosphate fertilisers (P₂O₅ nutrient) per hectare of cropland."
+    },
+    "potash_per_ha": {
+      "title": "Potash use per hectare",
+      "def": "Agricultural use of potash fertilisers (K₂O nutrient) per hectare of cropland."
+    },
+    "pesticides_per_ha": {
+      "title": "Pesticide use per hectare",
+      "def": "Agricultural use of pesticides (active ingredients) per hectare of cropland. Available from 1990."
+    },
+    "irrigation_area": {
+      "title": "Land equipped for irrigation",
+      "def": "Area equipped to provide water to crops, whether or not it is actually irrigated (item 6690)."
+    },
+    "irrigation_share": {
+      "title": "Irrigated share of cropland",
+      "def": "Land equipped for irrigation as a percentage of cropland."
+    },
+    "pou": {
+      "title": "Prevalence of undernourishment",
+      "def": "Percentage of the population whose habitual food consumption is insufficient to provide the dietary energy needed for a normal, active, healthy life (SDG 2.1.1). Three-year averages."
+    },
+    "undernourished_number": {
+      "title": "Number of undernourished people",
+      "def": "Estimated number of people who are undernourished, in millions (three-year averages)."
+    },
+    "fies_mod_sev": {
+      "title": "Moderate or severe food insecurity",
+      "def": "Percentage of the population experiencing moderate or severe food insecurity, based on the Food Insecurity Experience Scale (SDG 2.1.2). Three-year averages."
+    },
+    "fies_severe": {
+      "title": "Severe food insecurity",
+      "def": "Percentage of the population experiencing severe food insecurity (FIES). Three-year averages."
+    },
+    "des": {
+      "title": "Dietary energy supply",
+      "def": "Food available for human consumption, in kilocalories per person per day, as used to estimate undernourishment (three-year averages)."
+    },
+    "protein_supply": {
+      "title": "Protein supply",
+      "def": "Average protein supply, in grams per person per day (three-year averages)."
+    },
+    "fat_supply": {
+      "title": "Fat supply",
+      "def": "Average fat supply, in grams per person per day (three-year averages)."
+    },
+    "healthy_diet_cost": {
+      "title": "Cost of a healthy diet",
+      "def": "Cost of the least expensive locally available foods meeting healthy-diet requirements, in purchasing-power-parity dollars per person per day."
+    },
+    "healthy_diet_unaffordable": {
+      "title": "Unable to afford a healthy diet",
+      "def": "Percentage of the population whose income is insufficient to afford the least expensive healthy diet."
+    },
+    "agri_imports_value": {
+      "title": "Agricultural imports",
+      "def": "Value of imports of crops and livestock products (FAOSTAT item 1882), in US dollars."
+    },
+    "agri_exports_value": {
+      "title": "Agricultural exports",
+      "def": "Value of exports of crops and livestock products (item 1882), in US dollars."
+    },
+    "agri_trade_balance": {
+      "title": "Agricultural trade balance",
+      "def": "Exports minus imports of crops and livestock products in the same year (derived). Positive values indicate net exporters."
+    },
+    "cereal_imports_qty": {
+      "title": "Cereal imports",
+      "def": "Quantity of cereals imported (FAOSTAT aggregate item 1944), in tonnes."
+    },
+    "cereal_import_dependency": {
+      "title": "Cereal import dependency",
+      "def": "Cereal imports as a share of domestic cereal supply (production + imports − exports), three-year averages. It can exceed 100% or be negative when stocks change."
+    },
+    "ag_employment": {
+      "title": "Agricultural employment",
+      "def": "Persons employed in agriculture, forestry and fishing (ILO modelled estimates), in thousands."
+    },
+    "ag_employment_share": {
+      "title": "Agriculture's share of employment",
+      "def": "Employment in agriculture, forestry and fishing as a percentage of total employment (ILO modelled estimates)."
+    },
+    "rural_population": {
+      "title": "Rural population",
+      "def": "Population living in areas classified as rural (UN World Urbanization Prospects). Projections are excluded."
+    },
+    "holdings_number": {
+      "title": "Agricultural holdings",
+      "def": "Number of agricultural holdings counted in the national agricultural census, by World Census of Agriculture round. Census years vary by country."
+    },
+    "holdings_avg_area": {
+      "title": "Average holding size",
+      "def": "Average area per agricultural holding (ha), from the national census, by census round."
+    },
+    "female_holders_share": {
+      "title": "Women among holders",
+      "def": "Female civil holders as a percentage of all civil holders, from national censuses, by census round."
+    },
+    "afs_emissions": {
+      "title": "Agrifood systems emissions",
+      "def": "Greenhouse gas emissions from agrifood systems (farm gate, land-use change and pre- and post-production), in CO₂ equivalent (AR5), FAO Tier 1 estimates."
+    },
+    "farm_gate_emissions": {
+      "title": "Farm-gate emissions",
+      "def": "Emissions from crop and livestock production processes within the farm gate (CO₂eq, AR5)."
+    },
+    "ipcc_agriculture_emissions": {
+      "title": "Agriculture (IPCC sector)",
+      "def": "Emissions in the IPCC Agriculture sector (CO₂eq, AR5), available from 1961."
+    },
+    "enteric_emissions": {
+      "title": "Enteric fermentation",
+      "def": "Methane emissions from enteric fermentation in ruminant livestock (CO₂eq, AR5)."
+    },
+    "afs_emissions_per_capita": {
+      "title": "Agrifood emissions per person",
+      "def": "Agrifood systems emissions divided by total population, in tonnes CO₂eq per person (derived)."
+    }
+  },
+  "commodities": {
+    "cereals": "Cereals (total)",
+    "wheat": "Wheat",
+    "rice": "Rice",
+    "maize": "Maize",
+    "sorghum": "Sorghum",
+    "millet": "Millet",
+    "cassava": "Cassava",
+    "potatoes": "Potatoes",
+    "soybeans": "Soya beans",
+    "sugarcane": "Sugar cane",
+    "cotton": "Seed cotton",
+    "coffee": "Coffee (green)",
+    "cocoa": "Cocoa beans",
+    "oilpalm": "Oil palm fruit",
+    "bananas": "Bananas",
+    "groundnuts": "Groundnuts",
+    "tomatoes": "Tomatoes",
+    "cattle": "Cattle",
+    "sheep": "Sheep",
+    "goats": "Goats",
+    "pigs": "Pigs",
+    "chickens": "Chickens",
+    "buffalo": "Buffalo",
+    "camels": "Camels",
+    "meat_total": "Meat (total)",
+    "milk_total": "Milk (total)",
+    "eggs_primary": "Eggs",
+    "agri_total": "Agricultural products",
+    "cereals_trade": "Cereals"
+  },
+  "units": {
+    "t": "t",
+    "ha": "ha",
+    "kg_ha": "kg/ha",
+    "head": "head",
+    "people": "people",
+    "number": "",
+    "t_co2eq": "t CO₂eq",
+    "usd": "US$",
+    "percent": "%",
+    "kg_cap": "kg per person",
+    "ha_cap": "ha per person",
+    "kcal_cap_d": "kcal/person/day",
+    "g_cap_d": "g/person/day",
+    "ppp_day": "PPP$/person/day",
+    "t_co2eq_cap": "t CO₂eq per person",
+    "pct_year": "% a year"
+  },
+  "status": {
+    "official": "Official",
+    "external": "From an external organisation",
+    "estimated": "Estimated",
+    "imputed": "Imputed",
+    "provisional": "Provisional",
+    "break": "Series break",
+    "low_reliability": "Low reliability",
+    "missing": "Missing",
+    "not_applicable": "Not applicable",
+    "suppressed": "Suppressed",
+    "censored": "Below threshold",
+    "derived": "Derived",
+    "unflagged": "Unflagged",
+    "forecast": "Forecast"
+  },
+  "map": {
+    "label": "World map of {{indicator}}, {{period}}",
+    "no_data": "No data",
+    "no_record": "No observation",
+    "disputed": "Disputed area — no statistics shown",
+    "disputed_legend": "Disputed area",
+    "censored_legend": "Below published threshold",
+    "historical_note": "Before {{year}}, data were reported under {{name}}.",
+    "symbols": "Proportional symbols",
+    "click_hint": "Click a country to open its profile",
+    "projection_globe": "Globe",
+    "projection_flat": "Flat map",
+    "texture_note": "The hexagonal texture is decorative and carries no data.",
+    "top_producers": "Leading producers",
+    "boundaries_disclaimer": "The boundaries and names shown and the designations used on this map do not imply official endorsement or acceptance by the United Nations or FAO. Boundaries come from Natural Earth and have not been institutionally reviewed."
+  },
+  "legend": {
+    "title": "Legend",
+    "period": "Reference period",
+    "latest_note": "Latest available values: reference periods differ between countries ({{from}}–{{to}}).",
+    "change_title": "Change since {{base}}",
+    "change_unit": "% change",
+    "class_range": "{{from}} to {{to}}",
+    "less_than": "below {{v}}",
+    "at_least": "{{v}} or more",
+    "reverse_note": "Darker = higher"
+  },
+  "time": {
+    "play": "Play",
+    "pause": "Pause",
+    "prev": "Previous period",
+    "next": "Next period",
+    "speed": "Speed",
+    "common": "Common year",
+    "latest": "Latest available",
+    "mode_label": "Time comparison",
+    "change": "Show change",
+    "base": "Compared with",
+    "slider": "Reference period",
+    "census_rounds": "Census round",
+    "periods_note": "Three-year averages",
+    "turn": "Year"
+  },
+  "panel": {
+    "world_value": "World",
+    "top_countries": "Top countries",
+    "countries_with_data": "{{n}} countries with data",
+    "source": "Source",
+    "definition": "Definition",
+    "flag": "Flag",
+    "period": "Period",
+    "value": "Value",
+    "rank": "Rank",
+    "country": "Country",
+    "share": "Share of world",
+    "region": "Region",
+    "no_data_country": "No observation for this indicator.",
+    "rank_of": "{{rank}} of {{of}}",
+    "global_rank": "World rank",
+    "trend": "Trend",
+    "key_figures": "Key figures",
+    "major_crops": "Major crops",
+    "main_livestock": "Main livestock",
+    "land_use": "Land use",
+    "food_security": "Food security",
+    "trade": "Trade",
+    "environment": "Environment",
+    "employment": "Employment and population",
+    "census": "Agricultural census",
+    "census_none": "No World Census of Agriculture results are available for this area.",
+    "historical_entity": "Historical entity (until {{year}}). Successor states are shown separately on the map.",
+    "composite_entity": "Composite area: {{note}}. Excluded from rankings to avoid double counting.",
+    "aggregate_entity": "Regional or group aggregate published by FAOSTAT.",
+    "add_compare": "Add to comparison",
+    "remove_compare": "Remove from comparison",
+    "download_csv": "Download CSV",
+    "download_png": "Download PNG",
+    "download_svg": "Download SVG",
+    "print": "Print profile",
+    "share_profile": "Copy profile link",
+    "loading": "Loading…",
+    "of_world": "{{v}} of world",
+    "select_country": "Select a country on the map or search for one.",
+    "regional_comparison": "Region",
+    "observed": "Observed",
+    "years_ago": "since {{year}}",
+    "top5_share": "The five largest producers account for {{v}} of the world total in {{period}}."
+  },
+  "compare": {
+    "title": "Compare countries",
+    "hint": "Choose two to five countries. Add them from the map, a profile or the search box.",
+    "add": "Add a country",
+    "normalise": "Values",
+    "absolute": "Absolute",
+    "per_capita": "Per person",
+    "indexed": "Index (first common year = 100)",
+    "need_two": "Select at least two countries to compare.",
+    "latest_common": "Latest common period: {{period}}",
+    "no_common": "These countries have no common reference period for this indicator.",
+    "per_capita_unavailable": "Per-person values are only offered for quantities (not for ratios or percentages)."
+  },
+  "rankings": {
+    "title": "Rankings",
+    "top": "Top",
+    "bottom": "Bottom",
+    "all": "All",
+    "by_value": "Value",
+    "by_growth": "Growth",
+    "growth_label": "Average annual growth {{from}}–{{to}}",
+    "eligibility": "Only individual countries with a numeric value for the selected period are ranked. Aggregates, composite areas (e.g. China including Taiwan Province, Hong Kong SAR and Macao SAR) and historical entities are excluded. Ties share the same rank (1, 2, 2, 4). Values below a published threshold are listed but not ranked.",
+    "eligible": "{{n}} ranked countries",
+    "growth_note": "Compound annual growth between the two selected periods; countries missing either value, or with a non-positive starting value, are excluded."
+  },
+  "advisers": {
+    "title": "Advisers",
+    "intro": "Each adviser answers questions with calculations on the published FAOSTAT values. Click a question to set up the map and see the answer.",
+    "crop": "Crop Production Adviser",
+    "livestock": "Livestock Adviser",
+    "food": "Food Security Adviser",
+    "trade": "Agricultural Trade Adviser",
+    "sustainability": "Sustainability Adviser",
+    "statistics": "Agricultural Statistics Adviser",
+    "computed_note": "Computed from FAOSTAT data. A descriptive statement, not a causal explanation.",
+    "q": {
+      "rice_where": "Where is most of the world's rice produced?",
+      "maize_yield_growth": "Which countries have had the largest increases in maize yields?",
+      "agri_land_change": "How has agricultural land changed over the past 40 years?",
+      "cocoa_shares": "Which countries account for the largest shares of cocoa production?",
+      "cattle_where": "Where are the world's cattle?",
+      "pou_regions": "How has undernourishment changed across regions?",
+      "cereal_dependency": "Which countries depend most on imported cereals?",
+      "emissions_trend": "How have agrifood systems emissions evolved?",
+      "country_profile": "What are the main agricultural characteristics of the selected country?",
+      "data_quality": "How much of this indicator is official, estimated or imputed?"
+    },
+    "a": {
+      "top_shares": "In {{period}}, {{list}}. Together, these five countries account for {{total}} of world {{item}} production.",
+      "yield_growth": "Between {{from}} and {{to}}, the largest compound annual growth in maize yields among countries harvesting at least 100,000 ha was in {{list}}. The world yield went from {{w0}} to {{w1}} kg/ha.",
+      "land_change": "World agricultural land {{direction}} from {{v0}} ha in {{from}} to {{v1}} ha in {{to}} ({{pct}}). The largest absolute increases were in {{up}}; the largest decreases were in {{down}}.",
+      "pou_regions": "Between {{from}} and {{to}}, the world prevalence of undernourishment went from {{w0}} to {{w1}}. By region: {{list}}.",
+      "dependency": "In {{period}}, among countries with at least one million inhabitants, the highest cereal import dependency ratios were in {{list}} (three-year averages).",
+      "emissions": "World agrifood systems emissions {{direction}} from {{v0}} in {{from}} to {{v1}} in {{to}} ({{pct}}). Farm-gate emissions accounted for {{share}} of the {{to}} total.",
+      "profile": "Opening the profile of {{name}}.",
+      "profile_none": "Select a country on the map first, then ask again.",
+      "quality": "For {{indicator}} in {{period}}, {{official}} of country values are official, {{external}} come from external organisations, {{estimated}} are estimated and {{imputed}} are imputed ({{n}} countries).",
+      "no_data": "The data needed to answer this question are not available.",
+      "top_shares_stock": "In {{period}}, {{list}}. Together, these five countries hold {{total}} of the world's {{item}} (animal stocks, not production)."
+    }
+  },
+  "stories": {
+    "title": "Stories",
+    "intro": "Guided explorations built from verified FAOSTAT values. Every figure in the text is computed from the data shown.",
+    "start": "Start",
+    "next": "Next",
+    "prev": "Back",
+    "exit": "Exit story",
+    "step_of": "Step {{n}} of {{total}}",
+    "qualification": "Method note",
+    "maize": {
+      "title": "The rise of global maize",
+      "question": "How much has maize production grown since 1961, and where is it grown?",
+      "s1": "In {{y0}}, the world produced {{p0}} of maize. The largest producer, {{c0}}, accounted for {{s0}} of the total.",
+      "s2": "By {{y1}}, world production reached {{p1}}, {{ratio}} times the {{y0}} level. The three largest producers were {{top}}.",
+      "s3": "The world average yield went from {{w0}} kg/ha to {{w1}} kg/ha ({{yr}} times), and the area harvested from {{a0}} to {{a1}} ha ({{ar}} times).",
+      "s4": "In {{y1}}, the five largest producers accounted for {{conc}} of world maize production.",
+      "note": "World totals are FAOSTAT aggregates. Yields are official FAOSTAT yields (production ÷ area harvested), not averages of country yields."
+    },
+    "coffee_cocoa": {
+      "title": "Where coffee and cocoa come from",
+      "question": "Which countries supply the world's coffee and cocoa, and has this changed since 1961?",
+      "s1": "In {{y1}}, {{c1}} produced {{s1}} of the world's green coffee, followed by {{c2}} ({{s2}}).",
+      "s2": "In {{y0}}, {{c0}} accounted for {{s0}} of world coffee production. The map shows how the geography has changed.",
+      "s3": "In {{y1}}, {{k1}} produced {{t1}} of the world's cocoa beans.",
+      "s4": "In {{y0}}, the largest producer was {{k0}} ({{t0}}). The five largest producers together account for {{conc}} today.",
+      "note": "Shares are computed as country production ÷ FAOSTAT world production in the same year."
+    },
+    "hunger": {
+      "title": "Progress and challenges in ending hunger",
+      "question": "How has the prevalence of undernourishment changed since the early 2000s?",
+      "s1": "In {{p0}}, {{w0}} of the world population was undernourished — {{n0}} million people.",
+      "s2": "In {{p1}}, the world prevalence was {{w1}}, or {{n1}} million people. The lowest point in this series was {{minv}} in {{minp}}.",
+      "s3": "In Africa the prevalence went from {{af0}} to {{af1}}, and the number of undernourished people from {{afn0}} to {{afn1}} million.",
+      "s4": "Undernourishment (insufficient dietary energy) and experience-based food insecurity (FIES) measure different things. In {{p1}}, {{fies}} of the world population experienced moderate or severe food insecurity.",
+      "note": "All values are three-year averages. Values below 2.5% are published only as '<2.5' and are shown as a separate class, not as zero."
+    },
+    "land_forest": {
+      "title": "Agricultural land and forests",
+      "question": "How have forest and agricultural land changed?",
+      "s1": "In {{y0}}, forests covered {{f0}} ha worldwide.",
+      "s2": "By {{y1}}, forest land was {{f1}} ha, a change of {{fpct}}. Among the five world regions, the largest decrease was in {{fdown}} and the largest increase in {{fup}}.",
+      "s3": "World agricultural land was {{a1}} ha in {{ay}}, {{ashare}} of land area. Agricultural land is cropland plus permanent meadows and pastures; the categories are never added together.",
+      "note": "Forest data come from the FAO Forest Resources Assessment and are available from 1990. Land categories overlap and are never summed."
+    },
+    "none": "none"
+  },
+  "almanac": {
+    "title": "Almanac",
+    "nav": "Almanac pages",
+    "indicator": "This indicator",
+    "about": "About AgriWorld",
+    "flags": "Observation flags",
+    "methodology": "Methodology",
+    "sources": "Sources and licences",
+    "geography": "Geography",
+    "keyboard": "Keyboard",
+    "release": "Data release",
+    "domain": "FAOSTAT domain",
+    "codes": "Codes",
+    "unit": "Unit",
+    "coverage": "Coverage",
+    "coverage_value": "{{countries}} countries, {{from}}–{{to}}",
+    "formula": "Calculation",
+    "flags_used": "Flags present",
+    "open_source": "Open in FAOSTAT bulk download",
+    "about_body": "AgriWorld is an independent, open-source prototype that makes official food and agricultural statistics easier to explore. It uses FAOSTAT data from the Food and Agriculture Organization of the United Nations. It is not an official FAO product, and FAO has not reviewed or endorsed it.",
+    "method_missing": "Missing values are never replaced by zero. AgriWorld distinguishes true zeros, missing observations (flags O and L), values that cannot exist (M), suppressed values (Q), values below a published threshold (such as '<2.5') and estimated or imputed observations (E, I).",
+    "method_periods": "Map comparisons use a common reference period by default. In 'latest available' mode, each country shows its most recent observation and the legend states that reference periods differ. Food security indicators are three-year averages; census results are grouped by World Census of Agriculture round with the actual census year shown.",
+    "method_derived": "Derived indicators (shares of world production, per-person values, trade balances) are computed only when every input exists for the same area and period. Regional yields are FAOSTAT's official aggregates, never averages of country yields.",
+    "method_projections": "Projections and forecasts (UN population projections, emissions projections) are excluded from the map. Per-person values for the latest year may use the UN World Population Prospects projection as a denominator; this is noted where it applies.",
+    "method_rankings": "Rankings include individual countries only. Aggregates, composite areas and historical entities are excluded, and ties share a rank.",
+    "sources_body": "Statistics: FAO, FAOSTAT (CC BY 4.0). Boundaries: Natural Earth (public domain). Software: MIT licence. Icons and illustrations are original to AgriWorld.",
+    "citation": "Suggested citation for the data",
+    "keys": {
+      "search": "Focus the search box",
+      "play": "Play or pause the time machine",
+      "prev_next": "Previous or next period",
+      "panel": "Close panels and dialogues",
+      "help": "Open the Almanac",
+      "map": "Pan the map (when the map is focused)"
+    },
+    "pou_vs_fies": "Undernourishment (PoU) estimates whether dietary energy consumption is sufficient. Food insecurity (FIES) measures people's experiences of limited access to food. They are complementary, and are not interchangeable.",
+    "yield_official": "Yields are FAOSTAT's published values. Regional and world yields are computed by FAOSTAT from aggregate production and area, never as averages of country yields.",
+    "emissions_boundary": "Emissions use the FAO Tier 1 estimates only, in CO₂ equivalent with AR5 global warming potentials. Agrifood systems emissions include farm-gate emissions, so the categories must not be added together."
+  },
+  "share": {
+    "title": "Share this view",
+    "copy_link": "Copy link",
+    "copied": "Link copied",
+    "map_png": "Download map image",
+    "csv": "Download data (CSV)",
+    "exported": "File downloaded"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "theme_system": "System",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "low_bandwidth": "Low-bandwidth mode",
+    "low_bandwidth_desc": "Turns off animations, symbols and the globe to save data and battery.",
+    "texture": "Atlas texture (decorative)",
+    "globe": "Globe view"
+  },
+  "headline": {
+    "QCL.1717.5510": "Cereal production",
+    "RL.6610.5110": "Agricultural land",
+    "RL.6646.5110": "Forest land",
+    "FS.210011.6132": "Undernourished people",
+    "FS.210041.6121": "Undernourishment",
+    "GT.6518.723113": "Agrifood emissions",
+    "OA.3010.511": "Population",
+    "QCL.866.5111": "Cattle"
+  },
+  "words": {
+    "increased": "increased",
+    "decreased": "decreased",
+    "unchanged": "remained unchanged",
+    "and": "and",
+    "derived": "derived"
+  },
+  "export": {
+    "indicator": "Indicator",
+    "unit": "Unit",
+    "period": "Reference period",
+    "source": "Source",
+    "retrieved": "Data retrieved",
+    "flags_note": "Flags: A official, E estimated, I imputed, X external organisation, M cannot exist, L/O missing, Q suppressed, B break, U low reliability, P provisional.",
+    "disclaimer": "Independent prototype — not an official FAO product."
+  }
+}

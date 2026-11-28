@@ -1,0 +1,75 @@
+/* Design tokens. Light theme: "parchment atlas"; dark theme: "night atlas". */
+:root {
+  color-scheme: light;
+  --bg: #f4efe3;
+  --panel: rgba(251, 248, 240, 0.97);
+  --panel-solid: #fbf8f0;
+  --panel-2: #f1ead9;
+  --line: #d6cab0;
+  --line-strong: #b9a57a;
+  --ink: #22261f;
+  --ink-2: #4d5247;
+  --ink-3: #5f6458;
+  --accent: #2f5d34;          /* forest green */
+  --accent-ink: #ffffff;
+  --gold: #8a6410;            /* harvest gold, text-safe on cream */
+  --gold-soft: #e9d6a3;
+  --earth: #7a4e2d;
+  --water: #2f6e8f;
+  --focus: #b07a12;
+  --danger: #a3361b;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 8px 28px rgba(44, 36, 20, 0.18);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --radius: 10px;
+  --topbar-h: 54px;
+  --dock-w: 292px;
+  --panel-w: 392px;
+  --tl-h: 64px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0b1116;
+    --panel: rgba(17, 25, 32, 0.96);
+    --panel-solid: #111920;
+    --panel-2: #18232c;
+    --line: #2f3d3a;
+    --line-strong: #6f6343;
+    --ink: #efe8d6;
+    --ink-2: #c9c1ab;
+    --ink-3: #a9a18b;
+    --accent: #8cc06a;
+    --accent-ink: #0b1116;
+    --gold: #e2b75c;
+    --gold-soft: #4a3e22;
+    --earth: #d39a6a;
+    --water: #78b3d4;
+    --focus: #e2b75c;
+    --danger: #f08a6a;
+    --shadow: 0 1px 0 rgba(255, 235, 190, 0.05) inset, 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1116;
+  --panel: rgba(17, 25, 32, 0.96);
+  --panel-solid: #111920;
+  --panel-2: #18232c;
+  --line: #2f3d3a;
+  --line-strong: #6f6343;
+  --ink: #efe8d6;
+  --ink-2: #c9c1ab;
+  --ink-3: #a9a18b;
+  --accent: #8cc06a;
+  --accent-ink: #0b1116;
+  --gold: #e2b75c;
+  --gold-soft: #4a3e22;
+  --earth: #d39a6a;
+  --water: #78b3d4;
+  --focus: #e2b75c;
+  --danger: #f08a6a;
+  --shadow: 0 1px 0 rgba(255, 235, 190, 0.05) inset, 0 10px 30px rgba(0, 0, 0, 0.5);
+}

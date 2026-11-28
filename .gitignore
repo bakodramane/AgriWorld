@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Build outputs
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Data: raw downloads, caches and heavy processed files stay out of Git
+data/raw/
+data/cache/
+data/processed/
+data/processed/*.duckdb
+data/processed/*.duckdb.wal
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Generated statistical assets (rebuilt by `npm run data:prepare` or downloaded from a data release; see ADR-012)
+public/data/
+data/manifests/manifest.previous.json
+dist-pages/
+sbom.cdx.json

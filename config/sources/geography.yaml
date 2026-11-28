@@ -1,0 +1,86 @@
+# Geographical crosswalk configuration (see docs/METHODOLOGY.md §Geography and ADR-010).
+# The boundary dataset is a prototype choice and has NOT been reviewed or approved by FAO or the UN.
+
+natural_earth:
+  version: "v5.1.2"
+  countries_url: "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_admin_0_countries.geojson"
+  disputed_url: "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_admin_0_breakaway_disputed_areas.geojson"
+  licence: "Public domain (Natural Earth)"
+
+# Natural Earth features without a usable ISO numeric code, mapped to the M49 code of the
+# FAOSTAT area that reports their statistics. Features mapped to the same area are merged.
+m49_overrides:
+  SOL: "706"   # Somaliland -> Somalia
+  CYN: "196"   # Northern Cyprus -> Cyprus
+
+# Features drawn without statistics (no corresponding FAOSTAT reporting area).
+no_data_labels:
+  KOS: "Kosovo (under UNSCR 1244)"
+  KAS: "Siachen Glacier"
+
+# Disputed areas from Natural Earth drawn on top of country fills with a neutral hatched style
+# and no statistical value. This avoids colouring them with any one party's data and implies
+# no position on their status.
+disputed_overlay:
+  - Crimea
+  - Golan Heights
+  - Jammu and Kashmir
+  - Aksai Chin
+  - Gilgit-Baltistan
+  - Siachen Glacier
+  - Arunachal Pradesh
+  - Abyei
+  - Ilemi Triangle
+  - Kuril Is.
+  - Shaksam Valley
+  - Demchok
+
+# Composite FAOSTAT areas that sum other reporting areas: excluded from rankings and map fills.
+composite_areas:
+  351: { members: [41, 96, 128, 214], note: "China = mainland + Hong Kong SAR + Macao SAR + Taiwan Province of China" }
+  265: { members: [], note: "China (excluding intra-trade) — trade aggregate" }
+
+# Historical entities and their successors (used for notes and historical coverage).
+historical_entities:
+  228: { name: "USSR", until: 1991, successors: [1, 52, 57, 63, 73, 108, 113, 119, 126, 146, 185, 208, 213, 230, 235] }
+  248: { name: "Yugoslav SFR", until: 1991, successors: [80, 98, 154, 198, 186] }
+  186: { name: "Serbia and Montenegro", until: 2005, successors: [272, 273] }
+  51: { name: "Czechoslovakia", until: 1992, successors: [167, 199] }
+  62: { name: "Ethiopia PDR", until: 1992, successors: [238, 178] }
+  206: { name: "Sudan (former)", until: 2011, successors: [276, 277] }
+  15: { name: "Belgium-Luxembourg", until: 1999, successors: [255, 256] }
+  151: { name: "Netherlands Antilles (former)", until: 2010, successors: [278, 279, 280] }
+  164: { name: "Pacific Islands Trust Territory", until: 1990, successors: [127, 145, 163, 180] }
+
+# FAOSTAT M49 regional aggregates used for regional comparison (codes verified in AreaCodes files).
+regions:
+  5100: { m49: "002", subregions: [5101, 5102, 5103, 5104, 5105] }
+  5200: { m49: "019", subregions: [5203, 5204, 5206, 5207] }
+  5300: { m49: "142", subregions: [5301, 5302, 5303, 5304, 5305] }
+  5400: { m49: "150", subregions: [5401, 5402, 5403, 5404] }
+  5500: { m49: "009", subregions: [5501, 5502, 5503, 5504] }
+# Natural Earth SUBREGION names → FAOSTAT subregion aggregate codes (membership is validated
+# against official aggregates in the validation report).
+ne_subregion_to_fao:
+  "Eastern Africa": 5101
+  "Middle Africa": 5102
+  "Northern Africa": 5103
+  "Southern Africa": 5104
+  "Western Africa": 5105
+  "Northern America": 5203
+  "Central America": 5204
+  "Caribbean": 5206
+  "South America": 5207
+  "Central Asia": 5301
+  "Eastern Asia": 5302
+  "Southern Asia": 5303
+  "South-Eastern Asia": 5304
+  "Western Asia": 5305
+  "Eastern Europe": 5401
+  "Northern Europe": 5402
+  "Southern Europe": 5403
+  "Western Europe": 5404
+  "Australia and New Zealand": 5501
+  "Melanesia": 5502
+  "Micronesia": 5503
+  "Polynesia": 5504

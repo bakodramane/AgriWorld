@@ -1,0 +1,787 @@
+{
+  "generated_at": "2026-11-27T23:19:07+00:00",
+  "pipeline_version": "0.1.0",
+  "settings": {
+    "mode": "auto",
+    "api_base_url": "https://faostatservices.fao.org/api/v1",
+    "catalogue_url": "https://bulks-faostat.fao.org/production/datasets_E.json",
+    "api_credentials_configured": false
+  },
+  "datasets": {
+    "QCL": {
+      "domain": "QCL",
+      "file": "Production_Crops_Livestock_E_All_Data_(Normalized).csv",
+      "rows_matched": 562303,
+      "observations": 562303,
+      "series": 61,
+      "status_counts": {
+        "estimated": 164523,
+        "official": 357158,
+        "external": 14333,
+        "imputed": 19804,
+        "not_applicable": 6485
+      },
+      "schema": {
+        "columns": [
+          "Area Code",
+          "Area Code (M49)",
+          "Area",
+          "Item Code",
+          "Item Code (CPC)",
+          "Item",
+          "Element Code",
+          "Element",
+          "Year Code",
+          "Year",
+          "Unit",
+          "Value",
+          "Flag",
+          "Note"
+        ],
+        "unexpected_columns": []
+      },
+      "missing_series": [],
+      "source_url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+      "dataset_name": "Production: Crops and livestock products",
+      "catalogue_date_update": "2025-12-31T00:00:00",
+      "catalogue_file_rows": 4209110,
+      "downloaded_at": "2026-11-27T22:27:55.555269+00:00",
+      "sha256": "c5835418c18f9322e7decbd6800f93a216eaae3cdfa31acb08f0518c0c6d6853",
+      "size_bytes": 33921825,
+      "etag": "\"2e30f9a2b5fe4c289e7b2fc1e1fb3636-5\"",
+      "last_modified": "Wed, 31 Dec 2025 11:33:28 GMT",
+      "licence": "CC BY 4.0 (FAO Database Terms of Use: https://www.fao.org/contact-us/terms/db-terms-of-use/en/)",
+      "areas": 243,
+      "period_min": 1961,
+      "period_max": 2024,
+      "transformations": [
+        "safe ZIP extraction",
+        "UTF-8 validation",
+        "schema validation",
+        "filter configured item/element codes",
+        "period parsing",
+        "censored value parsing",
+        "flag \u2192 status mapping",
+        "unit harmonisation",
+        "projection labelling"
+      ]
+    },
+    "RL": {
+      "domain": "RL",
+      "file": "Inputs_LandUse_E_All_Data_(Normalized).csv",
+      "rows_matched": 200927,
+      "observations": 170101,
+      "series": 12,
+      "status_counts": {
+        "imputed": 61276,
+        "official": 38244,
+        "estimated": 67076,
+        "external": 3480,
+        "missing": 25
+      },
+      "schema": {
+        "columns": [
+          "Area Code",
+          "Area Code (M49)",
+          "Area",
+          "Item Code",
+          "Item",
+          "Element Code",
+          "Element",
+          "Year Code",
+          "Year",
+          "Unit",
+          "Value",
+          "Flag",
+          "Note"
+        ],
+        "unexpected_columns": []
+      },
+      "missing_series": [],
+      "source_url": "https://bulks-faostat.fao.org/production/Inputs_LandUse_E_All_Data_(Normalized).zip",
+      "dataset_name": "Land, Inputs and Sustainability: Land Use",
+      "catalogue_date_update": "2026-10-02T00:00:00",
+      "catalogue_file_rows": 421850,
+      "downloaded_at": "2026-11-27T22:27:55.752624+00:00",
+      "sha256": "39b739fbfb694971207a2efa572c41e8de2386fc5cb33caaf2a188e9c9a6ca3f",
+      "size_bytes": 2970716,
+      "etag": "\"0c5cd521652ac5535fff638d867f975c\"",
+      "last_modified": "Fri, 02 Oct 2026 08:15:20 GMT",
+      "licence": "CC BY 4.0 (FAO Database Terms of Use: https://www.fao.org/contact-us/terms/db-terms-of-use/en/)",
+      "areas": 284,
+      "period_min": 1961,
+      "period_max": 2025,
+      "transformations": [
+        "safe ZIP extraction",
+        "UTF-8 validation",
+        "schema validation",
+        "filter configured item/element codes",
+        "period parsing",
+        "censored value parsing",
+        "flag \u2192 status mapping",
+        "unit harmonisation",
+        "projection labelling"
+      ]
+    },
+    "FS": {
+      "domain": "FS",
+      "file": "Food_Security_Data_E_All_Data_(Normalized).csv",
+      "rows_matched": 39618,
+      "observations": 39618,
+      "series": 9,
+      "status_counts": {
+        "estimated": 32607,
+        "censored": 1975,
+        "suppressed": 1932,
+        "missing": 2884,
+        "official": 220
+      },
+      "schema": {
+        "columns": [
+          "Area Code",
+          "Area Code (M49)",
+          "Area",
+          "Item Code",
+          "Item",
+          "Element Code",
+          "Element",
+          "Year Code",
+          "Year",
+          "Unit",
+          "Value",
+          "Flag",
+          "Note"
+        ],
+        "unexpected_columns": []
+      },
+      "missing_series": [],
+      "source_url": "https://bulks-faostat.fao.org/production/Food_Security_Data_E_All_Data_(Normalized).zip",
+      "dataset_name": "Food Security and Nutrition: Suite of Food Security Indicators",
+      "catalogue_date_update": "2026-11-23T00:00:00",
+      "catalogue_file_rows": 286185,
+      "downloaded_at": "2026-11-27T22:27:55.907512+00:00",
+      "sha256": "dc5b604debef710317979d563028b13daf2b8a0e1d5b6a9d2761c1001e114a9b",
+      "size_bytes": 2199068,
+      "etag": "\"5df73328c3dba1a89531cf8696d14023\"",
+      "last_modified": "Mon, 23 Nov 2026 10:39:59 GMT",
+      "licence": "CC BY 4.0 (FAO Database Terms of Use: https://www.fao.org/contact-us/terms/db-terms-of-use/en/)",
+      "areas": 237,
+      "period_min": 2000,
+      "period_max": 2025,
+      "transformations": [
+        "safe ZIP extraction",
+        "UTF-8 validation",
+        "schema validation",
+        "filter configured item/element codes",
+        "period parsing",
+        "censored value parsing",
+        "flag \u2192 status mapping",
+        "unit harmonisation",
+        "projection labelling"
+      ]
+    },
+    "OA": {
+      "domain": "OA",
+      "file": "Population_E_All_Data_(Normalized).csv",
+      "rows_matched": 64717,
+      "observations": 64717,
+      "series": 2,
+      "status_counts": {
+        "external": 35154,
+        "projection": 29109,
+        "estimated": 454
+      },
+      "schema": {
+        "columns": [
+          "Area Code",
+          "Area Code (M49)",
+          "Area",
+          "Item Code",
+          "Item",
+          "Element Code",
+          "Element",
+          "Year Code",
+          "Year",
+          "Unit",
+          "Value",
+          "Flag",
+          "Note"
+        ],
+        "unexpected_columns": []
+      },
+      "missing_series": [],
+      "source_url": "https://bulks-faostat.fao.org/production/Population_E_All_Data_(Normalized).zip",
+      "dataset_name": "Population and Employment: Annual population",
+      "catalogue_date_update": "2026-03-09T00:00:00",
+      "catalogue_file_rows": 168405,
+      "downloaded_at": "2026-11-27T22:27:56.027396+00:00",
+      "sha256": "e2781a554d4efb36f17999d031acc99f0a7d8bb25a1b4d55cc5d403ccfb6b694",
+      "size_bytes": 1581544,
+      "etag": "\"e66e0d6460e9e295cfec421a84351c64\"",
+      "last_modified": "Mon, 09 Mar 2026 08:51:52 GMT",
+      "licence": "CC BY 4.0 (FAO Database Terms of Use: https://www.fao.org/contact-us/terms/db-terms-of-use/en/)",
+      "areas": 279,
+      "period_min": 1950,
+      "period_max": 2023,
+      "transformations": [
+        "safe ZIP extraction",
+        "UTF-8 validation",
+        "schema validation",
+        "filter configured item/element codes",
+        "period parsing",
+        "censored value parsing",
+        "flag \u2192 status mapping",
+        "unit harmonisation",
+        "projection labelling"
+      ]
+    },
+    "GT": {
+      "domain": "GT",
+      "file": "Emissions_Totals_E_All_Data_(Normalized).csv",
+      "rows_matched": 49981,
+      "observations": 49981,
+      "series": 4,
+      "status_counts": {
+        "estimated": 49511,
+        "projection": 470
+      },
+      "schema": {
+        "columns": [
+          "Area Code",
+          "Area Code (M49)",
+          "Area",
+          "Item Code",
+          "Item",
+          "Element Code",
+          "Element",
+          "Year Code",
+          "Year",
+          "Source Code",
+          "Source",
+          "Unit",
+          "Value",
+          "Flag",
+          "Note"
+        ],
+        "unexpected_columns": []
+      },
+      "missing_series": [],
+      "source_url": "https://bulks-faostat.fao.org/production/Emissions_Totals_E_All_Data_(Normalized).zip",
+      "dataset_name": "Climate Change: Agrifood systems emissions: Emissions totals",
+      "catalogue_date_update": "2026-11-06T00:00:00",
+      "catalogue_file_rows": 2498428,
+      "downloaded_at": "2026-11-27T22:27:57.214038+00:00",
+      "sha256": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233",
+      "size_bytes": 20636182,
+      "etag": "\"981c7f9e424337239202e6342ef791fe-3\"",
+      "last_modified": "Fri, 06 Nov 2026 17:13:13 GMT",
+      "licence": "CC BY 4.0 (FAO Database Terms of Use: https://www.fao.org/contact-us/terms/db-terms-of-use/en/)",
+      "areas": 278,
+      "period_min": 1961,
+      "period_max": 2024,
+      "transformations": [
+        "safe ZIP extraction",
+        "UTF-8 validation",
+        "schema validation",
+        "filter configured item/element codes and {'Source Code': '3050'}",
+        "period parsing",
+        "censored value parsing",
+        "flag \u2192 status mapping",
+        "unit harmonisation",
+        "projection labelling"
+      ]
+    },
+    "RFN": {
+      "domain": "RFN",
+      "file": "Inputs_FertilizersNutrient_E_All_Data_(Normalized).csv",
+      "rows_matched": 78766,
+      "observations": 53959,
+      "series": 4,
+      "status_counts": {
+        "imputed": 3413,
+        "not_applicable": 16,
+        "external": 2925,
+        "official": 5176,
+        "estimated": 42424,
+        "provisional": 5
+      },
+      "schema": {
+        "columns": [
+          "Area Code",
+          "Area Code (M49)",
+          "Area",
+          "Item Code",
+          "Item",
+          "Element Code",
+          "Element",
+          "Year Code",
+          "Year",
+          "Unit",
+          "Value",
+          "Flag",
+          "Note"
+        ],
+        "unexpected_columns": []
+      },
+      "missing_series": [],
+      "source_url": "https://bulks-faostat.fao.org/production/Inputs_FertilizersNutrient_E_All_Data_(Normalized).zip",
+      "dataset_name": "Land, Inputs and Sustainability: Fertilizers by Nutrient",
+      "catalogue_date_update": "2026-07-30T00:00:00",
+      "catalogue_file_rows": 256304,
+      "downloaded_at": "2026-11-27T22:27:57.354991+00:00",
+      "sha256": "6cf684dd5366d96fd8554b626dd3a60d57f8ac5c8a7775394334d52ec3a498ae",
+      "size_bytes": 2030532,
+      "etag": "\"3f3a4fda8c595796cbfdfb7cb6f97ea2\"",
+      "last_modified": "Thu, 30 Jul 2026 10:43:37 GMT",
+      "licence": "CC BY 4.0 (FAO Database Terms of Use: https://www.fao.org/contact-us/terms/db-terms-of-use/en/)",
+      "areas": 244,
+      "period_min": 1961,
+      "period_max": 2024,
+      "transformations": [
+        "safe ZIP extraction",
+        "UTF-8 validation",
+        "schema validation",
+        "filter configured item/element codes",
+        "period parsing",
+        "censored value parsing",
+        "flag \u2192 status mapping",
+        "unit harmonisation",
+        "projection labelling"
+      ]
+    },
+    "RP": {
+      "domain": "RP",
+      "file": "Inputs_Pesticides_Use_E_All_Data_(Normalized).csv",
+      "rows_matched": 16044,
+      "observations": 16044,
+      "series": 2,
+      "status_counts": {
+        "imputed": 1275,
+        "official": 1956,
+        "estimated": 12367,
+        "external": 442,
+        "missing": 4
+      },
+      "schema": {
+        "columns": [
+          "Area Code",
+          "Area Code (M49)",
+          "Area",
+          "Item Code",
+          "Item",
+          "Element Code",
+          "Element",
+          "Year Code",
+          "Year",
+          "Unit",
+          "Value",
+          "Flag",
+          "Note"
+        ],
+        "unexpected_columns": []
+      },
+      "missing_series": [],
+      "source_url": "https://bulks-faostat.fao.org/production/Inputs_Pesticides_Use_E_All_Data_(Normalized).zip",
+      "dataset_name": "Land, Inputs and Sustainability: Pesticides Use",
+      "catalogue_date_update": "2026-07-30T00:00:00",
+      "catalogue_file_rows": 104650,
+      "downloaded_at": "2026-11-27T22:27:57.435516+00:00",
+      "sha256": "c59b42cc28b52213b63bfc92333e0ac95b158517929c67af1508395c1ec9c1c8",
+      "size_bytes": 760053,
+      "etag": "\"2953067199613ce97ac685c8a4333689\"",
+      "last_modified": "Thu, 30 Jul 2026 11:32:50 GMT",
+      "licence": "CC BY 4.0 (FAO Database Terms of Use: https://www.fao.org/contact-us/terms/db-terms-of-use/en/)",
+      "areas": 247,
+      "period_min": 1990,
+      "period_max": 2024,
+      "transformations": [
+        "safe ZIP extraction",
+        "UTF-8 validation",
+        "schema validation",
+        "filter configured item/element codes",
+        "period parsing",
+        "censored value parsing",
+        "flag \u2192 status mapping",
+        "unit harmonisation",
+        "projection labelling"
+      ]
+    },
+    "OEA": {
+      "domain": "OEA",
+      "file": "Employment_Indicators_Agriculture_E_All_Data_(Normalized).csv",
+      "rows_matched": 21897,
+      "observations": 21897,
+      "series": 3,
+      "status_counts": {
+        "external": 21890,
+        "missing": 7
+      },
+      "schema": {
+        "columns": [
+          "Area Code",
+          "Area Code (M49)",
+          "Area",
+          "Source Code",
+          "Source",
+          "Indicator Code",
+          "Indicator",
+          "Sex Code",
+          "Sex",
+          "Element Code",
+          "Element",
+          "Year Code",
+          "Year",
+          "Unit",
+          "Value",
+          "Flag",
+          "Note"
+        ],
+        "unexpected_columns": []
+      },
+      "missing_series": [],
+      "source_url": "https://bulks-faostat.fao.org/production/Employment_Indicators_Agriculture_E_All_Data_(Normalized).zip",
+      "dataset_name": "Population and Employment: Employment Indicators: Agriculture and agrifood systems",
+      "catalogue_date_update": "2026-06-17T00:00:00",
+      "catalogue_file_rows": 256389,
+      "downloaded_at": "2026-11-27T22:27:57.592157+00:00",
+      "sha256": "6853b41f9f965f4a605ed57b42e39a8a9617344161b2e14aedb1bfd7f6cb90fc",
+      "size_bytes": 2369575,
+      "etag": "\"01d4c8cf6261cf3e2a324b196ff2049e\"",
+      "last_modified": "Wed, 17 Jun 2026 16:18:08 GMT",
+      "licence": "CC BY 4.0 (FAO Database Terms of Use: https://www.fao.org/contact-us/terms/db-terms-of-use/en/)",
+      "areas": 226,
+      "period_min": 1991,
+      "period_max": 2025,
+      "transformations": [
+        "safe ZIP extraction",
+        "UTF-8 validation",
+        "schema validation",
+        "filter configured item/element codes and {'Sex Code': '1'}",
+        "period parsing",
+        "censored value parsing",
+        "flag \u2192 status mapping",
+        "unit harmonisation",
+        "projection labelling"
+      ]
+    },
+    "TCL": {
+      "domain": "TCL",
+      "file": "Trade_CropsLivestock_E_All_Data_(Normalized).csv",
+      "rows_matched": 737541,
+      "observations": 383344,
+      "series": 36,
+      "status_counts": {
+        "estimated": 84133,
+        "external": 28360,
+        "official": 264639,
+        "imputed": 6212
+      },
+      "schema": {
+        "columns": [
+          "Area Code",
+          "Area Code (M49)",
+          "Area",
+          "Item Code",
+          "Item Code (CPC)",
+          "Item",
+          "Element Code",
+          "Element",
+          "Year Code",
+          "Year",
+          "Unit",
+          "Value",
+          "Flag",
+          "Note"
+        ],
+        "unexpected_columns": []
+      },
+      "missing_series": [],
+      "source_url": "https://bulks-faostat.fao.org/production/Trade_CropsLivestock_E_All_Data_(Normalized).zip",
+      "dataset_name": "Trade: Crops and livestock products",
+      "catalogue_date_update": "2026-07-24T00:00:00",
+      "catalogue_file_rows": 17143873,
+      "downloaded_at": "2026-11-27T22:30:24.673619+00:00",
+      "sha256": "effb07f6ee6c1f086e2dd4c11742d2ba9495552fb11c11ea64aa7edbd7a32380",
+      "size_bytes": 273514210,
+      "etag": "\"ac503f746366661ec1cf112d32edd112-33\"",
+      "last_modified": "Fri, 24 Jul 2026 09:02:00 GMT",
+      "licence": "CC BY 4.0 (FAO Database Terms of Use: https://www.fao.org/contact-us/terms/db-terms-of-use/en/)",
+      "areas": 283,
+      "period_min": 1961,
+      "period_max": 2024,
+      "transformations": [
+        "safe ZIP extraction",
+        "UTF-8 validation",
+        "schema validation",
+        "filter configured item/element codes",
+        "period parsing",
+        "censored value parsing",
+        "flag \u2192 status mapping",
+        "unit harmonisation",
+        "projection labelling"
+      ]
+    },
+    "WCAD": {
+      "domain": "WCAD",
+      "file": "World_Census_Agriculture_E_All_Data_(Normalized).csv",
+      "rows_matched": 3250,
+      "observations": 2970,
+      "series": 6,
+      "status_counts": {
+        "official": 2970
+      },
+      "schema": {
+        "columns": [
+          "Area Code",
+          "Area Code (M49)",
+          "Area",
+          "Item Code",
+          "Item",
+          "Element Code",
+          "Element",
+          "WCA Round code",
+          "WCA Round",
+          "Census Year Code",
+          "Census Year",
+          "Unit",
+          "Value",
+          "Flag",
+          "Note"
+        ],
+        "unexpected_columns": []
+      },
+      "missing_series": [],
+      "source_url": "https://bulks-faostat.fao.org/production/World_Census_Agriculture_E_All_Data_(Normalized).zip",
+      "dataset_name": "World Census of Agriculture: Structural data from agricultural censuses",
+      "catalogue_date_update": "2026-04-27T00:00:00",
+      "catalogue_file_rows": 28565,
+      "downloaded_at": "2026-11-27T22:27:57.719751+00:00",
+      "sha256": "a266d08687d42963617111376dc8297fb806a4588a6d43e82643ecd09216078e",
+      "size_bytes": 387051,
+      "etag": "\"85ad313d5fb467b48f0e443e4f3d6938\"",
+      "last_modified": "Fri, 19 Jun 2026 13:54:45 GMT",
+      "licence": "CC BY 4.0 (FAO Database Terms of Use: https://www.fao.org/contact-us/terms/db-terms-of-use/en/)",
+      "areas": 189,
+      "period_min": 1927,
+      "period_max": 2023,
+      "transformations": [
+        "safe ZIP extraction",
+        "UTF-8 validation",
+        "schema validation",
+        "filter configured item/element codes",
+        "period parsing",
+        "censored value parsing",
+        "flag \u2192 status mapping",
+        "unit harmonisation",
+        "projection labelling"
+      ]
+    },
+    "CAHD": {
+      "domain": "CAHD",
+      "file": "Cost_Affordability_Healthy_Diet_(CoAHD)_E_All_Data_(Normalized).csv",
+      "rows_matched": 3501,
+      "observations": 3501,
+      "series": 2,
+      "status_counts": {
+        "estimated": 3137,
+        "missing": 256,
+        "suppressed": 108
+      },
+      "schema": {
+        "columns": [
+          "Area Code",
+          "Area Code (M49)",
+          "Area",
+          "Item Code",
+          "Item",
+          "Element Code",
+          "Element",
+          "Year Code",
+          "Year",
+          "Release Code",
+          "Release",
+          "Unit",
+          "Value",
+          "Flag"
+        ],
+        "unexpected_columns": []
+      },
+      "missing_series": [],
+      "source_url": "https://bulks-faostat.fao.org/production/Cost_Affordability_Healthy_Diet_(CoAHD)_E_All_Data_(Normalized).zip",
+      "dataset_name": "Cost and Affordability of a Healthy Diet: Cost and Affordability of a Healthy Diet (CoAHD)",
+      "catalogue_date_update": "2026-07-21T00:00:00",
+      "catalogue_file_rows": 10320,
+      "downloaded_at": "2026-11-27T22:27:57.760027+00:00",
+      "sha256": "299e15188c24c69a7f5d488ccaee283ef4d99bba995bc6cf095b748134d35fd3",
+      "size_bytes": 88131,
+      "etag": "\"de892696f8ac449d0f0c2af3172a8430\"",
+      "last_modified": "Tue, 21 Jul 2026 09:54:45 GMT",
+      "licence": "CC BY 4.0 (FAO Database Terms of Use: https://www.fao.org/contact-us/terms/db-terms-of-use/en/)",
+      "areas": 202,
+      "period_min": 2017,
+      "period_max": 2025,
+      "transformations": [
+        "safe ZIP extraction",
+        "UTF-8 validation",
+        "schema validation",
+        "filter configured item/element codes",
+        "period parsing",
+        "censored value parsing",
+        "flag \u2192 status mapping",
+        "unit harmonisation",
+        "projection labelling"
+      ]
+    }
+  },
+  "derived_series": [
+    "QCL.1717.5510@share_of_world",
+    "QCL.15.5510@share_of_world",
+    "QCL.27.5510@share_of_world",
+    "QCL.56.5510@share_of_world",
+    "QCL.83.5510@share_of_world",
+    "QCL.79.5510@share_of_world",
+    "QCL.125.5510@share_of_world",
+    "QCL.116.5510@share_of_world",
+    "QCL.236.5510@share_of_world",
+    "QCL.156.5510@share_of_world",
+    "QCL.328.5510@share_of_world",
+    "QCL.656.5510@share_of_world",
+    "QCL.661.5510@share_of_world",
+    "QCL.254.5510@share_of_world",
+    "QCL.486.5510@share_of_world",
+    "QCL.242.5510@share_of_world",
+    "QCL.388.5510@share_of_world",
+    "QCL.1717.5510@per_capita",
+    "QCL.15.5510@per_capita",
+    "QCL.27.5510@per_capita",
+    "QCL.56.5510@per_capita",
+    "QCL.83.5510@per_capita",
+    "QCL.79.5510@per_capita",
+    "QCL.125.5510@per_capita",
+    "QCL.116.5510@per_capita",
+    "QCL.236.5510@per_capita",
+    "QCL.156.5510@per_capita",
+    "QCL.328.5510@per_capita",
+    "QCL.656.5510@per_capita",
+    "QCL.661.5510@per_capita",
+    "QCL.254.5510@per_capita",
+    "QCL.486.5510@per_capita",
+    "QCL.242.5510@per_capita",
+    "QCL.388.5510@per_capita",
+    "QCL.1765.5510@per_capita",
+    "QCL.1780.5510@per_capita",
+    "QCL.1783.5510@per_capita",
+    "TCL.1882@balance",
+    "GT.6518.723113@per_capita"
+  ],
+  "observations_total": 1730311,
+  "observations_published": 1700732,
+  "series_total": 180,
+  "areas_total": 335,
+  "areas_by_kind": {
+    "country": 238,
+    "historical": 9,
+    "region": 28,
+    "composite": 1,
+    "group": 59
+  },
+  "geography": {
+    "matched_areas": 228,
+    "nodata_features": 10,
+    "disputed_features": 12,
+    "unmatched_natural_earth_features": [
+      {
+        "ne_a3": "SGS",
+        "name": "South Georgia and the Islands",
+        "iso_n3": "239"
+      },
+      {
+        "ne_a3": "IOT",
+        "name": "British Indian Ocean Territory",
+        "iso_n3": "086"
+      },
+      {
+        "ne_a3": "JEY",
+        "name": "Jersey",
+        "iso_n3": "832"
+      },
+      {
+        "ne_a3": "GGY",
+        "name": "Guernsey",
+        "iso_n3": "831"
+      },
+      {
+        "ne_a3": "ATF",
+        "name": "French Southern and Antarctic Lands",
+        "iso_n3": "260"
+      },
+      {
+        "ne_a3": "ALD",
+        "name": "Aland",
+        "iso_n3": "248"
+      },
+      {
+        "ne_a3": "HMD",
+        "name": "Heard Island and McDonald Islands",
+        "iso_n3": "334"
+      },
+      {
+        "ne_a3": "ATA",
+        "name": "Antarctica",
+        "iso_n3": "010"
+      }
+    ],
+    "missing_disputed_names": [],
+    "faostat_countries_without_geometry": [
+      {
+        "code": 69,
+        "name": "French Guiana"
+      },
+      {
+        "code": 82,
+        "name": "Gibraltar"
+      },
+      {
+        "code": 87,
+        "name": "Guadeloupe"
+      },
+      {
+        "code": 135,
+        "name": "Martinique"
+      },
+      {
+        "code": 182,
+        "name": "R\u00e9union"
+      },
+      {
+        "code": 218,
+        "name": "Tokelau"
+      },
+      {
+        "code": 259,
+        "name": "Channel Islands"
+      },
+      {
+        "code": 260,
+        "name": "Svalbard and Jan Mayen Islands"
+      },
+      {
+        "code": 270,
+        "name": "Mayotte"
+      },
+      {
+        "code": 278,
+        "name": "Bonaire, Sint Eustatius and Saba"
+      }
+    ]
+  },
+  "published_assets": {
+    "series_files": 180,
+    "area_files": 335,
+    "bytes": 56075018
+  },
+  "parquet": {
+    "path": "data/processed/observations.parquet",
+    "sha256": "9ab57a820e026358aa677ca5ea41c8b9db78cd020ffadf16bc86eb4c30a5ef4c"
+  }
+}
