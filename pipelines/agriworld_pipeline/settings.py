@@ -77,7 +77,9 @@ def load_settings(env: dict[str, str] | None = None, dotenv: Path | None = None)
         mode=mode,
         api_base_url=merged.get("FAOSTAT_API_BASE_URL", DEFAULT_API_BASE).rstrip("/"),
         catalogue_url=merged.get("FAOSTAT_BULK_CATALOGUE_URL", DEFAULT_CATALOGUE),
-        api_username=merged.get("FAOSTAT_API_USERNAME") or None,
-        api_password=merged.get("FAOSTAT_API_PASSWORD") or None,
+        # `FAOSTAT_USERNAME`/`FAOSTAT_PASSWORD` are accepted as aliases (the names used for the
+        # repository secrets); the `FAOSTAT_API_*` names take precedence when both are set.
+        api_username=merged.get("FAOSTAT_API_USERNAME") or merged.get("FAOSTAT_USERNAME") or None,
+        api_password=merged.get("FAOSTAT_API_PASSWORD") or merged.get("FAOSTAT_PASSWORD") or None,
         api_token=merged.get("FAOSTAT_API_TOKEN") or merged.get("FAOSTAT_API_KEY") or None,
     )

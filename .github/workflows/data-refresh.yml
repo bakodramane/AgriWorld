@@ -33,7 +33,11 @@ jobs:
           restore-keys: faostat-
       - name: Keep the previous manifest for comparison
         run: cp data/manifests/manifest.json data/manifests/manifest.previous.json
-      - run: npm run data:discover
+      - name: Discover updates (uses the FAOSTAT API for metadata when credentials work)
+        run: npm run data:discover
+        env:
+          FAOSTAT_USERNAME: ${{ secrets.FAOSTAT_USERNAME }}
+          FAOSTAT_PASSWORD: ${{ secrets.FAOSTAT_PASSWORD }}
       - run: npm run data:download
       - run: npm run data:prepare
       - name: Validate (fails the run, and nothing is published, on any failed check)

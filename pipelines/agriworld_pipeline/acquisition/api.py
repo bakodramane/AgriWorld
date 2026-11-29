@@ -48,7 +48,7 @@ class FaostatAPI:
 
     def login(self) -> None:
         if not (self.settings.api_username and self.settings.api_password):
-            raise FaostatAuthError("No FAOSTAT API credentials configured (FAOSTAT_API_USERNAME/PASSWORD or FAOSTAT_API_TOKEN)")
+            raise FaostatAuthError("No FAOSTAT API credentials configured (FAOSTAT_API_USERNAME/PASSWORD, FAOSTAT_USERNAME/PASSWORD or FAOSTAT_API_TOKEN)")
         self.limiter.wait()
         try:
             resp = self.session.post(

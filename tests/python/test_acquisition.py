@@ -145,6 +145,15 @@ def test_settings_describe_never_contains_secrets():
     assert s.describe()["api_credentials_configured"] is True
 
 
+def test_settings_accept_secret_name_aliases():
+    s = _settings(FAOSTAT_USERNAME="alias-user", FAOSTAT_PASSWORD="alias-pass")
+    assert s.has_api_credentials and s.api_username == "alias-user" and s.api_password == "alias-pass"
+    both = _settings(FAOSTAT_USERNAME="alias-user", FAOSTAT_PASSWORD="alias-pass",
+                     FAOSTAT_API_USERNAME="api-user", FAOSTAT_API_PASSWORD="api-pass")
+    assert (both.api_username, both.api_password) == ("api-user", "api-pass")
+    assert "alias-pass" in s.secrets()
+
+
 def test_api_login_and_bearer_header():
     def handler(method, url, headers, params):
         if url.endswith("/auth/login"):
@@ -195,3 +204,18 @@ def test_redact_removes_tokens_and_secrets():
     text = "GET https://x/data?token=abc123&x=1 Authorization: Bearer eyJhbGciOi.payload.sig password=hunter2"
     out = redact(text, ["hunter2"])
     assert "abc123" not in out and "eyJhbGciOi" not in out and "hunter2" not in out
+
+
+def test_api_status_report_in_github_actions(tmp_path, monkeypatch, capsys):
+    from agriworld_pipeline.pipeline import _report_api_status
+
+    summary = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+    _report_api_status(True, "bulk")
+    assert "::warning title=FAOSTAT API::" in capsys.readouterr().out
+    _report_api_status(True, "auto+api")
+    _report_api_status(False, "bulk")
+    assert "::warning" not in capsys.readouterr().out
+    text = summary.read_text(encoding="utf-8")
+    assert "authenticated access failed" in text and "auto+api" in text and "no credentials configured" in text
