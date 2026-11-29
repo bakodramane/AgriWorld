@@ -2,6 +2,14 @@
 
 All notable changes are documented here. The format follows Keep a Changelog; versions follow Semantic Versioning.
 
+## [Unreleased]
+### Added
+- The monthly refresh uses the GitHub repository secrets `FAOSTAT_USERNAME` and `FAOSTAT_PASSWORD` for authenticated FAOSTAT API discovery. These names are accepted as aliases of `FAOSTAT_API_USERNAME`/`FAOSTAT_API_PASSWORD`.
+- Discovery reports the API status in the GitHub Actions job summary, and raises a warning annotation when configured credentials fail.
+
+### Security
+- The secret scanner also flags hard-coded `FAOSTAT_PASSWORD`, `FAOSTAT_TOKEN` and `FAOSTAT_KEY` assignments.
+
 ## [0.1.0] — 2026-11-27
 ### Added
 - FAOSTAT data pipeline:

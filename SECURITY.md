@@ -4,7 +4,7 @@
 Please report vulnerabilities privately through GitHub Security Advisories ("Report a vulnerability" on the repository's Security tab) rather than in a public issue. Include steps to reproduce. We aim to acknowledge reports within five working days.
 
 ## Design principles
-- **No secrets in the client.** The published site needs no credentials. FAOSTAT API credentials are read only by the data pipeline (from the environment or a Git-ignored `.env`), sent only in form bodies or `Authorization` headers, and redacted from all logs and errors.
+- **No secrets in the client.** The published site needs no credentials. FAOSTAT API credentials are read only by the data pipeline (from the environment, a Git-ignored `.env`, or the GitHub repository secrets `FAOSTAT_USERNAME`/`FAOSTAT_PASSWORD`, which the monthly refresh passes only to its discovery step), sent only in form bodies or `Authorization` headers, and redacted from all logs and errors.
 - **Automated checks:** `npm run security:secrets` (tracked files and build output), `npm run security:audit` (production dependencies), a CycloneDX SBOM (`npm run sbom`), and a secret scan of published data in the validation suite. All of these run in CI.
 - **Pinned dependencies:** exact npm versions with a lockfile, pinned Python requirements, and GitHub Actions pinned to commit SHAs. Upgrades are evaluated deliberately, never applied with `--force`.
 - **Safe data handling:** download hosts are restricted to `bulks-faostat.fao.org`. Downloads are checksummed (SHA-256). ZIP extraction rejects path traversal, absolute paths, symlinks and suspicious compression ratios, and schemas are validated before use.

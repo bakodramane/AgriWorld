@@ -10,7 +10,8 @@ Each decision records its context, the choice made and its rationale. Decisions 
 ## ADR-002 — Data acquisition: official bulk downloads first
 
 - **Context.** The FAOSTAT production API (`https://faostatservices.fao.org/api/v1`) requires `POST /auth/login` (username/password → short-lived Cognito JWT) and `Authorization: Bearer` on every endpoint, including metadata. No FAOSTAT credentials were available in the environment, repository, or GitHub secrets at the time of implementation. The public bulk catalogue (`https://bulks-faostat.fao.org/production/datasets_E.json`) is accessible and lists 69 normalised datasets with ETag/Last-Modified headers and HTTP Range support.
-- **Decision.** Full historical ingestion always uses bulk downloads. The API client is fully implemented (login, token refresh, rate limiting, redaction) and is used in `auto`/`api` modes for metadata and targeted cross-validation only when credentials are configured. Missing credentials never block the pipeline, and API success is never simulated.
+- **Decision.** Full historical ingestion always uses bulk downloads. The API client is fully implemented (login, token refresh, rate limiting, redaction) and is used in `auto`/`api` modes for metadata (discovery) only when credentials are configured; targeted cross-validation through the API is not yet implemented. Missing credentials never block the pipeline, and API success is never simulated.
+- **Update (29 November 2026).** Credentials are now stored as the GitHub repository secrets `FAOSTAT_USERNAME` and `FAOSTAT_PASSWORD` (accepted as aliases of `FAOSTAT_API_USERNAME`/`FAOSTAT_API_PASSWORD`). The monthly refresh passes them only to its discovery step. If they are configured but login fails, the run continues with bulk files and raises a visible warning annotation. The decision above is unchanged.
 
 ## ADR-003 — Partial reads of remote archives for French labels
 

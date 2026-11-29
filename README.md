@@ -54,7 +54,7 @@ The `npm run` commands find `.venv` automatically on every platform. Avoid cloni
 | `npm run lint` / `typecheck` / `test` / `test:py` / `test:e2e` | Quality checks |
 | `npm run build` / `preview` | Production build |
 
-FAOSTAT API credentials are **optional**. Without them, AgriWorld uses the official public bulk downloads. See `.env.example`.
+FAOSTAT API credentials are **optional**. Without them, AgriWorld uses the official public bulk downloads. See `.env.example`. In GitHub Actions they are read from the repository secrets `FAOSTAT_USERNAME` and `FAOSTAT_PASSWORD`.
 
 ## Documentation
 

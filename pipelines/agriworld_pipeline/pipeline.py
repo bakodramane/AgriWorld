@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -47,6 +48,29 @@ def _catalogues(session: requests.Session, refresh: bool) -> tuple[dict[str, Bul
 
 
 # --------------------------------------------------------------------------------------------
+def _report_api_status(configured: bool, mode: str) -> None:
+    """Make the API status visible in CI: configured credentials that fail must not go unnoticed.
+
+    Missing or failing credentials never stop the run (bulk files remain the primary source).
+    No credential value is ever written here.
+    """
+    if not configured:
+        line = "FAOSTAT API: no credentials configured; using the public bulk files only."
+    elif mode == "bulk":
+        line = "FAOSTAT API: credentials are configured but authenticated access failed; using the public bulk files only."
+    else:
+        line = f"FAOSTAT API: authenticated access works (effective mode `{mode}`)."
+    failed = configured and mode == "bulk"
+    log.log(logging.WARNING if failed else logging.INFO, line)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        if failed:
+            print(f"::warning title=FAOSTAT API::{line}")
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as fh:
+                fh.write(f"- {line}\n")
+
+
 def discover() -> dict:
     settings = load_settings()
     session = make_session()
@@ -63,6 +87,7 @@ def discover() -> dict:
     if mode != "bulk":
         result["api_groups"] = api.groups_and_domains()  # only reached with working credentials
     print(json.dumps(result, indent=2, default=str))
+    _report_api_status(settings.has_api_credentials, mode)
     for code, d in selected.items():
         print(f"  {code:5} {d['date_update'][:10] if d['date_update'] else '?':10} {d['file_size']:>9}  {d['name']}")
     return result

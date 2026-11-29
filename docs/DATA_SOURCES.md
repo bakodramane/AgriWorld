@@ -4,7 +4,7 @@
 
 - **Provider:** Food and Agriculture Organization of the United Nations (FAO), Statistics Division.
 - **Access:** official bulk download catalogue `https://bulks-faostat.fao.org/production/datasets_E.json` (normalised CSV in ZIP archives), and the French catalogue `datasets_F.json` for French labels.
-- **API:** `https://faostatservices.fao.org/api/v1` (OpenAPI: `https://www.fao.org/faostat/en/docs/redoc-static.html`). It requires authentication (`POST /auth/login` → bearer token). No credentials were available during implementation, so all data in this release come from the public bulk files (see ADR-002).
+- **API:** `https://faostatservices.fao.org/api/v1` (OpenAPI: `https://www.fao.org/faostat/en/docs/redoc-static.html`). It requires authentication (`POST /auth/login` → bearer token). No credentials were available during implementation, so all data in release 0.1.0 come from the public bulk files (see ADR-002). Since 29 November 2026, credentials are stored as the GitHub repository secrets `FAOSTAT_USERNAME` and `FAOSTAT_PASSWORD` and used by the discovery step of the monthly refresh for API metadata. Observations still come from the bulk files.
 - **Licence:** CC BY 4.0, complemented by the FAO Database Terms of Use (`https://www.fao.org/contact-us/terms/db-terms-of-use/en/`), checked on 27 November 2026. Terms include attribution in a prescribed format and **no implication of FAO endorsement**.
 - **Citation format** (applied in every export): `FAO. [year of last update]. FAOSTAT: [dataset]. Accessed on [date]. [URL] Licence: CC-BY-4.0.`
 

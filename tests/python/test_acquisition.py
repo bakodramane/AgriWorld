@@ -204,3 +204,18 @@ def test_redact_removes_tokens_and_secrets():
     text = "GET https://x/data?token=abc123&x=1 Authorization: Bearer eyJhbGciOi.payload.sig password=hunter2"
     out = redact(text, ["hunter2"])
     assert "abc123" not in out and "eyJhbGciOi" not in out and "hunter2" not in out
+
+
+def test_api_status_report_in_github_actions(tmp_path, monkeypatch, capsys):
+    from agriworld_pipeline.pipeline import _report_api_status
+
+    summary = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+    _report_api_status(True, "bulk")
+    assert "::warning title=FAOSTAT API::" in capsys.readouterr().out
+    _report_api_status(True, "auto+api")
+    _report_api_status(False, "bulk")
+    assert "::warning" not in capsys.readouterr().out
+    text = summary.read_text(encoding="utf-8")
+    assert "authenticated access failed" in text and "auto+api" in text and "no credentials configured" in text
