@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T23:35:05+00:00",
+  "generated_at": "2026-12-05T12:00:48+00:00",
   "observations": 1730311,
   "series": 180,
   "summary": {
@@ -590,21 +590,21 @@
       "summary": "1088 (series, year) share totals; 0 fall outside [90%, 102%]",
       "details": {
         "min": 98.65541853502506,
-        "max": 100.00000046512467,
+        "max": 100.00000046512466,
         "outside": []
       }
     },
     {
       "check": "schema_changes",
       "status": "pass",
-      "summary": "No previous manifest: baseline established",
-      "details": {}
+      "summary": "0 domains changed columns",
+      "details": []
     },
     {
       "check": "coverage_changes",
       "status": "pass",
-      "summary": "No previous manifest: baseline established",
-      "details": {}
+      "summary": "0 significant coverage reductions",
+      "details": []
     },
     {
       "check": "published_assets",

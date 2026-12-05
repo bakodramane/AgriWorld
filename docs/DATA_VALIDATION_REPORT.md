@@ -1,6 +1,6 @@
 # Data Validation Report
 
-_Generated automatically by `npm run data:validate` on 2026-11-27T23:35:05+00:00. Do not edit by hand._
+_Generated automatically by `npm run data:validate` on 2026-12-05T12:00:48+00:00. Do not edit by hand._
 
 - Observations validated: **1,730,311** in **180** series
 - Results: **18 pass**, **1 warnings**, **0 failures**
@@ -40,8 +40,8 @@ _Generated automatically by `npm run data:validate` on 2026-11-27T23:35:05+00:00
 | regional_membership | PASS | Mapped subregion membership reproduces official QCL.1717.5510 2020 subregion aggregates within 0.00% (worst case) |
 | official_yield_consistency | PASS | Official yields agree with production ÷ area harvested within 1% for 99.32% of 144021 observations |
 | share_of_world_totals | PASS | 1088 (series, year) share totals; 0 fall outside [90%, 102%] |
-| schema_changes | PASS | No previous manifest: baseline established |
-| coverage_changes | PASS | No previous manifest: baseline established |
+| schema_changes | PASS | 0 domains changed columns |
+| coverage_changes | PASS | 0 significant coverage reductions |
 | published_assets | PASS | 0 missing assets referenced by lenses |
 | source_crosscheck | PASS | 68860 published observations re-read from the original FAOSTAT CSV files; 0 mismatches |
 | secret_scan | PASS | 0 potential secrets in published assets and manifests |
