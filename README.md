@@ -4,6 +4,10 @@
 
 > Independent prototype — **not an official FAO product**. FAO has not reviewed or endorsed it. Boundaries and names do not imply official endorsement or acceptance by the United Nations or FAO.
 
+**[Explore the live atlas](https://bakodramane.github.io/AgriWorld/)** · [Developer portfolio](https://bakodramane.github.io/) · [Methodology](docs/METHODOLOGY.md)
+
+Developed by Dramane Bako as an independent open-source statistical dissemination project. Designed for statisticians, researchers, educators and policymakers, it illustrates how national statistical offices can make agricultural data easier to discover, compare and reuse.
+
 ![AgriWorld landing view: world cereal production in 2024](docs/screenshots/01-landing.png)
 
 AgriWorld draws real FAOSTAT observations on an interactive world map that borrows the language of strategy-game maps (thematic lenses, an almanac, advisers and a time machine) while keeping official statistics rigorous:
